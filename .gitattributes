@@ -15,3 +15,7 @@
 *.PDF    diff=astextplain
 *.rtf    diff=astextplain
 *.RTF    diff=astextplain
+
+# PDFs are binary: no line-ending normalisation and no text diff
+*.pdf    binary
+*.PDF    binary

@@ -1,24 +1,13 @@
-# Windows thumbnail cache files
-Thumbs.db
-ehthumbs.db
-ehthumbs_vista.db
+# build outputs
+out/
+obj/
 
-# Folder config file
-Desktop.ini
+# Python caches
+__pycache__/
+*.pyc
 
-# Recycle Bin used on file shares
-$RECYCLE.BIN/
+# the Python virtual environment for the build; see BUILDING.md
+.venv/
 
-# Windows Installer files
-*.cab
-*.msi
-*.msm
-*.msp
-
-# Windows shortcuts
-*.lnk
-
-# IDE files
-.vscode/
-*.code-workspace
-run.bat
+# machine-specific build settings (the emulator paths); see .env
+.env.local
