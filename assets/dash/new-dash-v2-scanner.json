@@ -1,0 +1,98 @@
+{ "frames": {
+   "new-dash-v2 0.aseprite": {
+    "frame": { "x": 0, "y": 0, "w": 127, "h": 37 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 96, "y": 10, "w": 127, "h": 37 },
+    "sourceSize": { "w": 320, "h": 56 },
+    "duration": 100
+   },
+   "new-dash-v2 1.aseprite": {
+    "frame": { "x": 0, "y": 37, "w": 127, "h": 37 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 96, "y": 10, "w": 127, "h": 37 },
+    "sourceSize": { "w": 320, "h": 56 },
+    "duration": 100
+   },
+   "new-dash-v2 2.aseprite": {
+    "frame": { "x": 0, "y": 74, "w": 127, "h": 37 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 96, "y": 10, "w": 127, "h": 37 },
+    "sourceSize": { "w": 320, "h": 56 },
+    "duration": 100
+   },
+   "new-dash-v2 3.aseprite": {
+    "frame": { "x": 0, "y": 111, "w": 127, "h": 37 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 96, "y": 10, "w": 127, "h": 37 },
+    "sourceSize": { "w": 320, "h": 56 },
+    "duration": 100
+   },
+   "new-dash-v2 4.aseprite": {
+    "frame": { "x": 0, "y": 148, "w": 127, "h": 37 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 96, "y": 10, "w": 127, "h": 37 },
+    "sourceSize": { "w": 320, "h": 56 },
+    "duration": 100
+   },
+   "new-dash-v2 5.aseprite": {
+    "frame": { "x": 0, "y": 185, "w": 127, "h": 37 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 96, "y": 10, "w": 127, "h": 37 },
+    "sourceSize": { "w": 320, "h": 56 },
+    "duration": 100
+   },
+   "new-dash-v2 6.aseprite": {
+    "frame": { "x": 0, "y": 222, "w": 127, "h": 37 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 96, "y": 10, "w": 127, "h": 37 },
+    "sourceSize": { "w": 320, "h": 56 },
+    "duration": 100
+   },
+   "new-dash-v2 7.aseprite": {
+    "frame": { "x": 0, "y": 259, "w": 127, "h": 37 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 96, "y": 10, "w": 127, "h": 37 },
+    "sourceSize": { "w": 320, "h": 56 },
+    "duration": 100
+   },
+   "new-dash-v2 8.aseprite": {
+    "frame": { "x": 0, "y": 296, "w": 127, "h": 37 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 96, "y": 10, "w": 127, "h": 37 },
+    "sourceSize": { "w": 320, "h": 56 },
+    "duration": 100
+   },
+   "new-dash-v2 9.aseprite": {
+    "frame": { "x": 0, "y": 333, "w": 127, "h": 37 },
+    "rotated": false,
+    "trimmed": true,
+    "spriteSourceSize": { "x": 96, "y": 10, "w": 127, "h": 37 },
+    "sourceSize": { "w": 320, "h": 56 },
+    "duration": 100
+   }
+ },
+ "meta": {
+  "app": "http://www.aseprite.org/",
+  "version": "1.x-dev",
+  "image": "new-dash-v2-scanner.png",
+  "format": "I8",
+  "size": { "w": 127, "h": 370 },
+  "scale": "1",
+  "frameTags": [
+  ],
+  "layers": [
+   { "name": "Scanner", "opacity": 255, "blendMode": "normal" }
+  ],
+  "slices": [
+  ]
+ }
+}

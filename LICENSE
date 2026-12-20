@@ -2,14 +2,6 @@ MIT License
 
 Copyright (c) 2026 Heisenberg (acscpt)
 
-This licence covers the port's own code, tools and documentation, apart from
-the manual, the guides and the short story in docs/manuals/, which have a
-licence of their own in docs/manuals/LICENSE. It does not cover the game
-itself: Elite is (c) Acornsoft 1984/1986, by Ian Bell and David Braben, and the
-seed under src/seed/ is Mark Moxon's annotated reconstruction of it, which is
-not licensed for any use beyond reading and forking. See the Licence section of
-README.md.
-
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

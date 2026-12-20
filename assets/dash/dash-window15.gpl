@@ -1,0 +1,22 @@
+GIMP Palette
+Name: dash-window15
+Columns: 16
+# VERA window 15: black, a 13-rung DARK teal-blue ladder (one
+# 4-bit grid unit per step, R=0, G about half of B - index order
+# = brightness order), then the two bevel greys.
+  0   0   0	black
+  0   0  17	teal-blue 1
+  0   0  34	teal-blue 2
+  0  17  34	teal-blue 3
+  0  17  51	teal-blue 4
+  0  17  68	teal-blue 5
+  0  34  68	teal-blue 6
+  0  34  85	teal-blue 7
+  0  34 102	teal-blue 8
+  0  51 102	teal-blue 9
+  0  51 119	teal-blue 10
+  0  51 136	teal-blue 11
+  0  68 136	teal-blue 12
+  0  68 153	teal-blue 13
+119 119 119	bevel grey dark
+170 170 170	bevel grey light

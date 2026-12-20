@@ -5,9 +5,7 @@
   <li>All original rights remain with their respective owners: see the <a href="#acknowledgements">Acknowledgements</a>.</li></ol>
 </td></tr></table>
 
-A port of the [**BBC Master Elite**](https://github.com/markmoxon/elite-source-code-bbc-master) for the Commander X16. The original 1986 Acornsoft game logic - the flight model, the AI, the trading, the missions, the whole galaxy - all runs as is, with enhancements for the Commander X16.
-
-**First release coming soon.** There is nothing to download yet, but the [Commander Orientation Manual](docs/manuals/elite-0x10-manual.pdf) is here to read in the meantime.
+A port of the [**BBC Master Elite**](https://github.com/markmoxon/elite-source-code-bbc-master) for the Commander X16. The original 1986 Acornsoft game logic - the flight model, the AI, the trading, the missions, the whole galaxy - all runs as is (with a minor bug fix on `MVEIT` and `MV40`), with enhancements for the Commander X16.
 
 <p align="center">
   <img src="docs/images/intro.png" width="60%" alt="The title screen">
@@ -141,7 +139,7 @@ A port of the [**BBC Master Elite**](https://github.com/markmoxon/elite-source-c
 
 ## System requirements
 
-- **Emulator.** The official Commander X16 emulator, [Release 49 ("Pyrite")](https://github.com/X16Community/x16-emulator/releases/tag/r49) or later, with the ROM that comes in the same download. **Elite 0x10** is tested with the R49 ROM.
+- **Emulator.** The official Commander X16 emulator, [Release 49 ("Pyrite")](https://github.com/X16Community/x16-emulator/releases/tag/r49) or later, with the ROM that comes in the same download. **Elite 0x10** is tested with the R49 ROM. Unpack the release into a folder and run `x16emu -fsroot /path/to/folder`, and the game starts by itself.
 
 - **Real hardware.** 
   - A Commander X16 with the R49 ROM or later (earlier may work but untested).
@@ -158,6 +156,8 @@ The original Elite came boxed with *The Space Traders Flight Training Manual*, *
 - [Key reference](docs/manuals/key-reference.md) - a reference sheet for all the key bindings.
 
 - [Contracts guide](docs/manuals/contracts.md) - a guide to **GAL-TEL** and the contracts BBS.
+
+A short story, [*The Same Ship?*](docs/manuals/the-same-ship.md), is included in homage to the original release. It is also available as a print-quality [PDF](docs/manuals/the-same-ship.pdf).
 
 ## Acknowledgements
 

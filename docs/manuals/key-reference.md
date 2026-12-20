@@ -1,6 +1,6 @@
 # Elite 0x10 - Key reference
 
-The keys at a glance. The [user guide](user-guide.md) has the details.
+Summary of keys used. See the [user guide](user-guide.md) for more details.
 
 ## Docked
 
@@ -31,13 +31,22 @@ The keys at a glance. The [user guide](user-guide.md) has the details.
 
 | Key | Action |
 | --- | --- |
-| <kbd>&uarr;</kbd> <kbd>&darr;</kbd> | Move the highlight bar over the rows, or over a contract's menu |
+| <kbd>&uarr;</kbd> <kbd>&darr;</kbd> | Select a contract or menu option |
 | <kbd>&rarr;</kbd> or <kbd>RETURN</kbd> | Open a contract, or act on its menu item |
 | <kbd>&larr;</kbd> | Back to the board |
 | <kbd>Y</kbd>, <kbd>&rarr;</kbd> or <kbd>RETURN</kbd> | Confirm accepting or abandoning (any other key backs out) |
 | <kbd>F2</kbd> | Back to the contract from View Route |
 
 The [contracts guide](contracts.md) has the details.
+
+### Disk access
+
+| Key | Action |
+| --- | --- |
+| <kbd>&uarr;</kbd> <kbd>&darr;</kbd> | Select an option |
+| <kbd>&rarr;</kbd> or <kbd>RETURN</kbd> | Choose the option |
+| <kbd>1</kbd> to <kbd>6</kbd> | Choose an option by its number |
+| <kbd>Esc</kbd> | Exit |
 
 ### Charts
 
@@ -47,8 +56,8 @@ The [contracts guide](contracts.md) has the details.
 | <kbd>F</kbd> | Find a system by name |
 | <kbd>D</kbd> | Distance to the system under the cursor |
 | <kbd>O</kbd> | Return the cursor to your present system |
-| <kbd>1</kbd> | Plot the safe-*ish* route (galactic chart) |
-| <kbd>2</kbd> | Plot the shortest route (galactic chart) |
+| <kbd>1</kbd> | Plot or clear the safe-*ish* route (<kbd>F4</kbd> chart) |
+| <kbd>2</kbd> | Plot or clear the shortest route (<kbd>F4</kbd> chart) |
 | <kbd>W</kbd> | Show the target system of your contract |
 
 ## In flight

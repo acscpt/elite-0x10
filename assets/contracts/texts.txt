@@ -1,0 +1,1408 @@
+# THE CONTRACTS BOARD'S TEXTS, goat soup edition
+#
+# Edit freely, then run "contracts_soup.py --check", which verifies every
+# line (see the house rules below) before the encoder packs the banks.
+#
+# LAYOUT
+# A header is a name and "::" on a line of its own. A government, a
+# contract type, Sign-offs or Words starts a section; any other header is a
+# part of the current section. Every line under a part is one variant. A
+# line that starts with spaces carries on the variant above it. Blank lines
+# and lines starting with # are ignored.
+#
+# ASSEMBLY
+# A request is an opening, a core and a closing. One time in two the
+# opening gains an opening turn, the core gains a twist, and the closing
+# gains a closing tag. Classified work has no opening; its headline is the
+# classified job's own or, for a removal, the government's euphemism; its
+# core is the classified job's (with a twist one time in two) or, for a
+# removal, the government's wet work; and its closing is the government's
+# or, one time in two, a sign-off. A board deals its variants without
+# repeats, so no sentence appears twice on one board until a part runs out.
+#
+# Dangerous:: lines:: is the twist of any job whose destination is an
+# anarchy (it replaces the job's own, every time, and the job pays a tenth
+# more); {dest} and {hours} only.
+#
+# A government's connect:: part is the dial-up's last line, one row (36),
+# dealt like the other parts; Words tokens are allowed, fields are not.
+#
+# In flight:: is the space view's message when a contract's ship comes into
+# the sky: target:: for a bounty's or a removal's target, courier ship:: for an
+# interception's courier, canister:: for a recovery's canister, pursuers::
+# for the pirates after a VIP, an extraction or a covert delivery, police::
+# for the Vipers after a fugitive. Exactly four lines a part, one picked at
+# random; 36 characters with {name} at its longest; no Words.
+#
+# done:: is the client's last word, on the docking screen beneath the pay
+# when the job is complete: in each type's and classified job's section, and
+# for a removal the government's wetwork done::, in its voice. The contract's
+# own generator picks the line, so a job always ends the same way. Whole
+# sentences, Words allowed, and the job's own fields but {hours} and {est}.
+#
+# FIELDS, filled by the game (the longest each can be)
+#   {name} a person, 17      {dest} the destination, 8   {goods} 12
+#   {tonnes} {count} {survey} 2    {hours} 4    {est} 4
+#   {org} a feudal house or a company, 20 (Feudal and Corporate State only)
+# Government parts may use {dest} and {hours} (and {org} where it exists);
+# a type's parts may use that type's own fields; euphemisms, sign-offs and
+# Words use none.
+#
+# WORDS, filled by the goat soup routine (the longest each can be)
+#   <here>     the issuing station's system, 8
+#   <hereian>  its adjective, as the planet descriptions make it: drop a
+#              final E or I and add "ian" (Lave, Lavian), 11
+#   <coined>   an invented word from the system-name letter pairs, 6
+#   <a>        "a" or "an", decided by the word that follows
+#   <table>    a table under Words, exactly five options, picked by the
+#              goat soup thresholds
+# <speciality> may be swapped at runtime for the phrase the system's own
+# description gives it (Lave, the Lavian tree grub).
+#
+# BUDGETS, with every field and word at its longest
+#   opening plus turn 190      closing plus tag 180      sign-off 80
+#   headline or euphemism 28   core plus twist 260       wet work 220
+#   done or wetwork done 160   a whole request 640 (the game pages it)
+#
+# HOUSE RULES (all checked)
+#   ASCII only. No colons. No dashes as punctuation. Every variant is whole
+#   sentences, except headlines, euphemisms and Words. A Words table is
+#   used at most once per variant. Use <a>, never a bare "a" or "an", in
+#   front of a word that could start either way. No token may start a
+#   sentence unless every option it can give starts with a capital. No
+#   variant may double a word ("the the", "Lavian Lavian"). One space
+#   between words and between sentences, never two.
+
+# ============================================================================
+# THE GOVERNMENTS: each one voice, the issuing station's government
+# ============================================================================
+
+Anarchy::
+# blunt, lawless, gallows humour
+
+openings::
+No names, no questions, and definitely no refunds.
+You want work, and we have work, so let us not pretend this is a friendship.
+Word around the docks is that you can be trusted, at least until someone pays more.
+Sit down, and keep your hands where we can see them. We've seen what happens in shady canteens.
+Nobody else would take this job, which should tell you everything you need to know.
+We asked around, and you were the only pilot still breathing.
+There are no rules out here, only prices, and you are about to learn ours.
+Forget the law. It forgot about <here> years ago.
+Listen very carefully, we say this once, and only once.
+The boss is eating <foods> again, so keep your voice down.
+
+opening turns::
+The last pilot asked questions, and now he is part of the scenery.
+You look desperate, which is exactly the look we like.
+Do not mistake our manners for kindness.
+The boss is watching, and the boss is bored.
+Breathe normally. Or do not, we are not fussy.
+Nobody here is armed, apart from everybody.
+
+closings::
+Do the job and get paid. Fail, do not bother coming back.
+Nobody here saw you, and nobody will remember you either way.
+If the Vipers catch you, you are on your own, but then you always were.
+Keep your mouth shut and your lasers warm.
+Double-cross us and we will triple-cross you, with interest.
+The pay is good. The life expectancy is less impressive.
+We know which station you dock at, and we know which bay.
+Try not to die out there. HR complains recruiting is such a chore.
+
+closing tags::
+The clock is running.
+Welcome to the free market.
+Questions cost extra, and answers cost more.
+Payment is final, and so are we.
+The last pilot who let us down is now <a> <beast> farmer.
+Say hello to the <hereian> <venue> on your way out.
+Do not tell us the odds. We set them.
+They can take the cargo. They cannot take the sky.
+
+euphemisms::
+Loose end
+Wet work
+A job for a killer
+A problem, solvable
+Someone owes us
+A cleaning job
+Pest control
+A quiet word, loudly
+
+wetwork::
+{name} owes the boss <debt>. Collect at {dest}, in whatever currency {name} is
+  made of.
+{name} sold the boss a prize <beast>. It turned out to be <foods>. Settle it
+  at {dest}.
+{name} beat the boss at cards with <a> <adj> deck. Find them at {dest} and
+  deal the last hand.
+{name} talks too much, mostly about us, mostly to the wrong people. Shorten
+  the conversation at {dest}.
+{name} crossed us once, which is once too many. They are at {dest}. Uncross
+  them.
+{name} laughed at the boss in the <hereian> <venue>, in front of everybody.
+  Make it their last laugh at {dest}.
+Somebody paid good money to see {name} stop breathing, and we never ask why.
+  {dest}, {hours} hours.
+{name} stole the boss's <regalia>, and we would like the rest of {name} to
+  follow. Try {dest}.
+
+wetwork done::
+{name} is settled. The boss sends a bottle, and a warning.
+{name} owed us. The account is closed, with interest.
+Nobody will miss {name}. The boss checked.
+{name} stopped talking. The boss started smiling. Do not get used to either.
+
+connect::
+# the dial-up's last line, one row
+Connection unencrypted. Enjoy.
+Someone else is listening.
+No logs. No law. No refunds.
+Line tapped by three gangs.
+Connected. Trust nobody.
+
+Feudal::
+# honour, houses, oaths and dungeons
+
+openings::
+The House of {org} has need of your service.
+The Lord Protector sends his regards and asks a boon.
+Hear now the word of the Steward of the House of {org}.
+A matter of honour has fallen to you, as these things so often do.
+The Baron is in one of his moods again, over <a> <grievance>.
+By ancient right, and a few very modern threats, this task is yours.
+The court has spoken at last, after a long debate and a longer lunch of
+  <foods>.
+The Duchess has taken a personal interest in you. Our condolences.
+The House is feuding with the <hereian> <venue> again, and needs a champion.
+
+opening turns::
+Kneel. Actually, stand. Time is short.
+A knight was wanted, but a pilot will have to do.
+The heralds were told to say this word for word, so pay attention.
+Your rates are cheap, and the House is grateful for a bargain.
+The court astrologer saw <a> <beast> in the stars, and now the court is
+  nervous.
+A serious matter has arisen, even the jester has stopped laughing.
+
+closings::
+Fail, and your name will be struck from the House rolls.
+Serve well, and your family will be spared the dungeons.
+The House never forgets a service, and rarely forgives a failure.
+Honour is its own reward. The credits are merely a courtesy.
+Fail the House and the minstrels will sing about it for generations.
+The dungeons are full at present, but room can always be made.
+Return in triumph and you may kiss the Baron's <regalia>.
+Go now, before the Baron remembers your name.
+
+closing tags::
+Long live the House.
+Go with the favour of the court.
+By my troth, and by your deadline.
+Kiss the ring on your way out. Not that one.
+The Baron's <beast> sends its regards.
+A feast of <foods> will be held in your honour, or in your memory.
+The High Captain says make it so. Make it so.
+Fear cuts deeper than swords. Especially laser swords.
+
+euphemisms::
+A matter of honour
+The House's business
+A duel by proxy
+A point of honour
+The Baron's grudge
+An heir to tidy
+A blood oath, collected
+
+wetwork::
+{name} borrowed the Baron's <regalia> for the tourney and never gave it back. Seek them at {dest} and reclaim it, with interest.
+{name} wrote <a> <adj> ballad about the Duchess and her <beast>. The whole court hums it. End the tour at {dest}.
+The House of {org} demands satisfaction from {name} over <a> <grievance>. Satisfaction may be taken at {dest}.
+{name} spilt wine upon the Baron at the <hereian> harvest feast. Blood must follow, at {dest}.
+{name} has a claim to the throne. It is a weak claim, and the House would like to make it weaker. Prune the family tree at {dest}.
+{name} broke an oath sworn on the Baron's mother, and the Baron's mother is furious. Seek them at {dest}.
+The Lady of {org} has been displeased by {name}. She is rarely displeased twice. {dest}, {hours} hours.
+{name}, <title> of the <hereian> <venue>, has been disinherited. Complete the process at {dest}.
+{name} has been weighed, measured and found wanting. Settle the account at {dest}.
+A challenger has arisen, but there can be only one. Make sure it is not {name}, at {dest}.
+
+wetwork done::
+{name} has answered for the insult. The Duke dines happily tonight.
+The oath is kept, and {name} is not. The court rejoices, quietly.
+The honour of the House of {org} is restored, and {name} is in no position to
+  object.
+The Duke has struck {name} from the roll of the living, and you from the list
+  of suspects.
+
+connect::
+# the dial-up's last line, one row
+The Steward's line. Speak plainly.
+The House is listening.
+Line blessed by the court priest.
+Kneel before the terminal.
+The herald has your call.
+
+Multi-Government::
+# rival governments, coups and mutual denial
+
+openings::
+Two of our three governments approve this message.
+This week's government has a job for you, and would like it done before next
+  week's.
+The ceasefire is holding, so we can finally talk business.
+Following this morning's coup, the new authorities have inherited a task, and
+  you.
+The rival councils agree on almost nothing, but they agree on this.
+Officially this comes from the government. Unofficially, it comes from the
+  other one.
+The <hereian> civil war has paused for lunch, which gives us an hour.
+Our three presidents have each sent a message. This is the one that counts.
+
+opening turns::
+The other government will deny this, and so will we.
+Do not ask which government is paying. It changes daily.
+Ignore any messages from our rivals, who are wrong.
+A permit for this job exists, in at least one jurisdiction.
+The new flag features <a> <beast>, which tells you who won.
+
+closings::
+If the regime changes while you are in witchspace, the deal still stands.
+Payment will be made in whichever currency survives.
+Ignore any counter-offer from the rival council. Their cheques bounce.
+If captured, every government will deny knowing you. One will deny it louder.
+Your contract is legal here, illegal there, and under review everywhere else.
+Should the coalition collapse, take the money and run.
+If two governments pay you, keep both and tell neither.
+The treaty that protects you was signed in pencil.
+
+closing tags::
+Long live the government, whichever one it is.
+The minutes will record your service, if anyone keeps minutes.
+Thank you for picking a side, even by accident.
+The outgoing President sends you his <regalia>, as he will not be needing it.
+Next week's government may thank you too.
+All of this has happened before, and it will happen again, after the next coup.
+
+euphemisms::
+Coalition housekeeping
+Regime maintenance
+A change of government
+A cabinet reshuffle
+Rival paperwork
+A disputed mandate
+
+wetwork::
+{name} served in four of our governments this year, and stole <a> <regalia>
+  from each. Return the favour at {dest}.
+Both councils have sentenced {name}, for opposite reasons, over <a>
+  <grievance>. Carry out whichever sentence lands first, at {dest}.
+{name} is the one minister all our governments agree on. They agree on <a>
+  <adj> funeral. {dest}.
+{name} backed the losing coup, and the winners want it tidied up. They are at
+  {dest}.
+{name} is a minister in the other government, and there is only room for one.
+  Find them at {dest}.
+{name} has switched sides four times this year. The fifth switch is on us, at
+  {dest}.
+{name}, <title> of the <hereian> <venue>, knows where every government keeps
+  its skeletons. Add one at {dest}.
+
+wetwork done::
+{name} is gone, and all three governments deny it. Each blames the other two.
+{name} has been removed from office, and from everything else.
+The council thanks you, by a vote of two to one.
+Officially, {name} retired. Unofficially, so did their ship.
+
+connect::
+# the dial-up's last line, one row
+Connected to 2 of 3 networks.
+This line is under new management.
+Rival node detected. Ignore it.
+Connection legal in some districts.
+Today's government welcomes you.
+
+Dictatorship::
+# the Leader's will, and fear
+
+openings::
+By order of the Leader, this task is now your task.
+The State requires a loyal pilot, and the State has chosen you.
+It has been decided, and the decision has been made on your behalf.
+The Leader has a small request. No request from the Leader is ever small.
+A volunteer was required, and you have volunteered.
+It is the Leader's birthday, and the Leader would like this as a present.
+Your file has been reviewed. It is very thick, and getting thicker.
+The Leader has just given a nine hour speech about <speciality>, and is in a
+  giving mood.
+
+opening turns::
+Congratulations are mandatory.
+Try to look pleased. You are being watched.
+The Ministry of Truth confirms that you want this job.
+Your enthusiasm has been noted in advance.
+The Leader's <regalia> has been polished for the occasion.
+
+closings::
+Obedience will be rewarded. Failure is also rewarded, differently.
+The Leader is watching and never blinks.
+Refusal will be noted in your file. Accept, and the file may be lost.
+Your family's continued safety remains, as ever, entirely up to you.
+Fail, and history will be rewritten without you in it.
+The State is grateful, until further notice.
+Fail, and you will be blamed for the decline of <speciality>.
+Do not fail us.
+
+closing tags::
+Glory to the Leader.
+Applause at the end of this message is compulsory.
+This message will be denied, and so will you.
+Long live the Leader. This is not optional.
+
+euphemisms::
+State business
+An enemy of the state
+A correction
+Unperson pending
+A loyalty review
+Historical revision
+
+wetwork::
+{name} laughed at the Leader's <regalia>, and the Leader has a long memory.
+  They are hiding at {dest}.
+{name} was overheard comparing the Leader to <a> <beast>. The animal has been
+  pardoned. {name} has not. {dest}.
+{name} called <speciality> overrated, in public, at {dest}. The Leader
+  disagrees, terminally.
+{name} stopped clapping before the Leader stopped speaking. The clapping
+  continues at {dest}. {name} does not.
+{name} has been found guilty. The trial will follow the sentence, as usual.
+  They are at {dest}.
+The portrait of {name} has come down from the Hall of Heroes. Take down the
+  rest at {dest}.
+{name} failed to salute an orbital garbage scow, and the scow has complained.
+  {dest}, {hours} hours.
+The Leader has mistakenly pardoned {name}. Reach {dest} before the pardon does.
+The Leader finds {name}'s lack of faith disturbing. Explain it to them at {dest}.
+
+wetwork done::
+{name} has been corrected. The Leader is pleased, briefly.
+{name} is now a historical figure, and history is being revised.
+The Leader thanks you, and has added your name to a list. The good list, for
+  now.
+{name} has stopped clapping, permanently. The applause continues.
+
+connect::
+# the dial-up's last line, one row
+This session is recorded for you.
+The Leader welcomes your call.
+Keystrokes logged for your safety.
+Smile. The terminal can see you.
+Loyalty check passed. Barely.
+
+Communist::
+# the collective, its quotas and its plans
+
+openings::
+The People's Transport Ministry directs you to the following task.
+For the good of the collective, a task has been assigned.
+The Five-Year Plan has fallen behind, and it has a gap shaped like you.
+Comrade Commander, the People are calling.
+The figures for <foods> are down again, so here we are.
+The Central Committee has a job and no volunteers, which makes you the
+  volunteer.
+All pilots are equal, but you were the most available.
+The <hereian> Soviet has decided, and will vote on it later.
+
+opening turns::
+Your work norm has been raised. Congratulations.
+The queue for this job was short. You are the queue.
+The People have spoken, as instructed.
+Please proceed to the nearest available sense of duty.
+The <hereian> collective farm has named <a> <beast> after you.
+
+closings::
+The quota must be met.
+Exceed the quota and you will be a Hero of Labour, for at least a week.
+The People own your ship, and are only lending it back to you.
+Failure is a bourgeois habit, and bourgeois habits will be corrected.
+Your reward will be shared equally with everyone.
+The Plan cannot fail. Only you can.
+Success will be credited to the collective. Failure will be credited to you.
+The Plan thanks you, and has already planned your next task.
+
+closing tags::
+Report to the Ministry on arrival.
+Workers of the galaxy thank you.
+A small statue may be raised to you.
+Deviation from the Plan will be discussed at length.
+Your ration of <foods> has been doubled, to two.
+Resistance is futile. Paperwork is mandatory.
+
+euphemisms::
+A collective decision
+A re-education matter
+A surplus comrade
+A quota adjustment
+A purge, pending
+Redistribution
+
+wetwork::
+{name} hoarded <foods> during the famine, and the evidence has testified.
+  They have fled to {dest}.
+{name} kept a private <beast> at {dest} and refused to share it with the
+  collective. Redistribute them.
+{name} told a joke about the Plan and the <coined> harvest. Nobody laughed,
+  but it was reported anyway. {dest}.
+{name} owns two pairs of boots while others own none. They are at {dest}.
+  Rebalance the boots.
+{name} missed the quota by one tonne, and the Plan does not round down. Find
+  them at {dest}.
+{name}, <title> of the <hereian> <venue>, has been purged from the Party.
+  Finish the purge at {dest}.
+{name} has been found guilty of excessive individualism. Make them less
+  individual at {dest}.
+The needs of the many outweigh the needs of the few, especially {name}. Find them at {dest}.
+
+wetwork done::
+{name} has been reassigned to the void. The quota is met.
+The plan called for one fewer {name}. The plan is fulfilled.
+The collective thanks you. Your share of the gratitude is one fortieth.
+{name} has been collectivised, in several pieces.
+
+connect::
+# the dial-up's last line, one row
+Line shared with 40 comrades.
+Your connection belongs to all.
+Queue position 1. Rejoice.
+Connection quota met.
+Data rationed for fairness.
+
+Confederacy::
+# member worlds, charters and politeness
+
+openings::
+On behalf of the member worlds, a request.
+Under the Confederate charter, you are hereby engaged.
+By mutual accord of the systems, this task is asked of you.
+Good news! The member worlds agree on something.
+Article 9 of the charter, which nobody has read, applies to this contract.
+The Assembly has asked nicely, twice, and would prefer not to ask a third
+  time.
+In the spirit of cooperation, and a little desperation, the Confederacy turns
+  to you.
+The council has decreed.
+
+opening turns::
+One member world abstained, out of politeness.
+The delegates have agreed to agree, which took most of the week.
+The Confederacy would be ever so grateful.
+Please read the charter. Somebody should.
+The <hereian> delegate brought <a> <beast> to the vote, and it was carried.
+
+closings::
+Every member world will thank you, in its own language, eventually.
+The charter protects you, within reason and subject to local variation.
+Fail, and the member worlds will be disappointed in perfect unison.
+Your name will be read out at the next Assembly, briefly.
+The accord holds only as long as you deliver.
+Should the Confederacy dissolve while you are away, whichever piece remains
+  will pay.
+Each member world will pay its share, more or less.
+The charter wishes you well, in every official language.
+
+closing tags::
+Safe passage, Commander.
+Together, we are slightly stronger.
+Please enjoy a complimentary sense of belonging.
+The members may send cards.
+A plate of <foods> awaits you at the next summit.
+Be excellent to each other.
+Live long. Prospering is extra.
+
+euphemisms::
+Charter enforcement
+A charter breach
+Membership lapsed
+A unanimous concern
+Mutual removal
+
+wetwork::
+{name} vetoed the annual <grievance> festival, and every member world was
+  looking forward to it. {dest}.
+{name} insulted a delegate's <regalia> in the Assembly, and the member worlds
+  took offence in alphabetical order. {dest}.
+The member worlds cannot agree on a flag, but they agree on {name}. They are
+  at {dest}.
+{name} has broken the charter, and the member worlds want it ended. Find them
+  at {dest}.
+The Assembly has passed a resolution on {name}. It is a very short
+  resolution. Carry it out at {dest}.
+{name} breached the accord at {dest}, and the accord would like a final word.
+
+wetwork done::
+{name} is no longer a member of anything. The Assembly sends its regrets, and
+  your fee.
+The matter of {name} is closed, unanimously, with one abstention.
+Thank you. The charter does not mention this, and neither will we.
+{name} has been politely removed. The minutes will not mention it.
+
+connect::
+# the dial-up's last line, one row
+Connected to most member worlds.
+Line approved by the Assembly.
+One member node abstained.
+Charter terms apply to this call.
+
+Democracy::
+# the public interest, discretion and spin
+
+openings::
+In the public interest, a task has been made available.
+With the full approval of the Assembly, this contract is offered.
+Strictly between ourselves, and never on the record, there is work.
+It is an election year, and so this.
+The people have spoken, and mostly they said this.
+As a valued voter, you are eligible for this exciting opportunity.
+The polls are close, and the Minister would appreciate your help.
+The Minister for <foods> has a favour to ask.
+
+opening turns::
+This contract has been focus-tested, and you scored well.
+The Minister thanks you in advance, and will deny it later.
+Freedom has a price, and today it is this.
+All of this is entirely above board.
+The opposition is backed by <a> <beast>, and it is ahead in the polls.
+
+closings::
+Discretion is appreciated, and indiscretion will be investigated.
+The electorate need not know, and with your help they never will.
+This contract will be denied at the next press conference.
+Any resemblance to a bribe is purely coincidental.
+The opposition must not hear of this, at least not before the vote.
+Your vote counts, Commander. Your silence counts considerably more.
+The Minister has never heard of you, and would like to keep it that way.
+Any questions should go to the press office, which will lose them.
+
+closing tags::
+Thank you for your service.
+Vote wisely, and fly quickly.
+Paid for by the Committee to Re-elect.
+Democracy thanks you, or most of it does.
+Free <foods> will be served at the victory party.
+Remember this is not a bribe, it's a donation.
+So say we all. Well, most of us.
+
+euphemisms::
+A discreet resolution
+A regrettable situation
+A vacancy to create
+A term ending early
+A poll result, pending
+A scandal, managed
+
+wetwork::
+{name} is running on a promise of free <foods> for all, and is polling
+  dangerously well at {dest}.
+The press have a photograph of {name} wearing the Minister's <regalia>. See
+  that the story has no second source. {dest}.
+{name} was caught counting votes with <a> <beast>. The <coined> recount starts
+  at {dest}.
+{name} knows where the ballots went. They must go the same way, at {dest}.
+A motion of no confidence in the continued breathing of {name} has passed.
+  Carry it at {dest}.
+{name} is standing for re-election at {dest}. Ensure the seat falls vacant.
+{name} leaked the Minister's memos. Plug the leak at {dest}.
+
+wetwork done::
+{name} has stepped down, to spend more time with the vacuum.
+The press release says {name} retired. Please do not contradict the press
+  release.
+In the public interest, {name} is no longer in the public.
+{name} will not be standing for election again, or standing.
+
+connect::
+# the dial-up's last line, one row
+Your call may be used in campaigns.
+Line open to the free press.
+Connection approved by 51%.
+Welcome, valued voter.
+Sponsored by the Minister's office.
+
+Corporate State::
+# clients, stakeholders and HR
+
+openings::
+{org} has an exciting opportunity for you.
+A valued client of {org} requires a service.
+Following a review of your performance, {org} has a task for you.
+Our shareholders demand action.
+Congratulations, Commander. You have been headhunted by {org}.
+At {org} we are a family, and families have chores.
+This opportunity is brought to you by {org}, makers of fine <foods>.
+Market conditions at <here> have created an opening, and you are it.
+
+opening turns::
+Read the terms and conditions, then burn them.
+Synergy requires a pilot, and the pilot is you.
+We were seeking disposable talent, and you came highly recommended.
+Our mission statement has a mission, and here it is.
+Our new mascot is <a> <beast>, and it outranks you.
+
+closings::
+Payment on completion, as per contract, less the usual deductions.
+Your feedback is important to us, and will not be read.
+Failure will be passed on to the customer, and the customer is you.
+This call may be recorded for disciplinary purposes.
+Your standing with {org} depends on it, and so does your pension.
+Terms and conditions apply. They always apply.
+We value your contribution, which will be itemised.
+Every pilot is a valued asset until the quarterly review.
+
+closing tags::
+Have a productive day.
+Time is money, and you are wasting both.
+Please rate your contract experience out of five.
+Thank you for choosing {org}. You had no choice.
+Your loyalty card has earned you one free <beast>.
+The spice must flow. So must the invoices.
+
+euphemisms::
+An early retirement plan
+Restructuring
+A downsizing opportunity
+An exit interview
+A final notice
+A hostile takeover
+Strategic offboarding
+
+wetwork::
+{name} expensed <a> <beast> as office supplies. Audit them at {dest},
+  finally.
+{name} turned down a salary paid in <foods> and asked for credits. HR will
+  meet them at {dest}.
+{name} of {org} leaked our <coined> formula to a rival. Plug the leak at
+  {dest}.
+{name} has been identified as a cost. Cut costs at {dest}.
+{name} missed the quarterly targets for the third quarter running. Do not
+  miss yours at {dest}.
+Following restructuring, the position held by {name} no longer exists.
+  Neither should {name}. {dest}.
+{name} was employee of the month. It was a short month. They are at {dest}.
+{name}, <title> of the <hereian> <venue>, has been offered early retirement.
+  Make the arrangements permanent at {dest}.
+A betrayal by {name} was sudden, but inevitable. Close the file at {dest}.
+In space no one can hear you scream. Test it on {name} at {dest}.
+Someone stole some plans, and they are not in the main computer. Find {name} at {dest} and recover them. We just need the plans.
+
+wetwork done::
+{name} has been let go. HR is processing the paperwork.
+The stakeholders are delighted. {name} was not available for comment.
+The position of {name} has been made redundant, along with {name}.
+Restructuring complete. {org} thanks you for your service.
+{name} has been downsized.
+
+connect::
+# the dial-up's last line, one row
+Your call is important to us.
+Connection billed by the second.
+Please hold for a valued offer.
+Thank you for choosing GAL-TEL.
+This line is sponsored.
+
+# ============================================================================
+# THE CONTRACT TYPES (the board's label in brackets)
+# ============================================================================
+
+Freight::
+# [FREIGHT] Courier: a tonnage of goods to deliver
+
+headlines::
+{tonnes}t {goods}
+{tonnes}t of {goods}
+Bulk {goods}, {tonnes}t
+{goods} for {dest}
+Freight, {tonnes}t {goods}
+Don't Panic!
+
+cores::
+Carry {tonnes} tonnes of {goods} to the station at {dest} within {hours}
+  hours.
+{tonnes} tonnes of {goods} are wanted at {dest}, and the buyer expects them
+  inside {hours} hours.
+Deliver {tonnes}t of {goods} to {dest}. You have {hours} hours, which is
+  generous by our standards.
+A plain run, {tonnes} tonnes of {goods} to {dest} in {hours} hours.
+The buyer at {dest} has paid for {tonnes} tonnes of {goods}, and would like
+  them within {hours} hours.
+Winter is coming. Deliver {tonnes} tonnes of {goods} to {dest} before it does.
+Take {tonnes} tonnes of {goods} to {dest}. Don't panic, and bring a towel.
+
+twists::
+The client counted the cargo twice, and the buyer will count it again.
+Any tonnes that go missing will be taken out of your hide.
+Plain runs are how pilots get old. Try to keep it plain.
+The last pilot's cargo arrived intact. The last pilot did not.
+One careful owner. Be the careful owner.
+The crates smell faintly of <foods>. Nobody knows why.
+
+done::
+{tonnes} tonnes of {goods}, signed for at {dest}, and only one crate dented.
+The buyer at {dest} counted every tonne twice and found nothing to complain
+  about, which made them sulk.
+Delivered. The cargo is somebody else's problem now.
+A plain run, flown plainly. Pilots who do that get old.
+
+Express::
+# [EXPRESS] Courier: a small tonnage, against a tight clock
+
+headlines::
+Rush job, {tonnes}t {goods}
+Urgent {goods}, {tonnes}t
+Priority cargo, {tonnes}t
+Rush {goods}, {dest}
+
+cores::
+{tonnes} tonnes of {goods} must reach {dest} within {hours} hours, and not a
+  minute later.
+The buyer at {dest} wanted these {tonnes} tonnes of {goods} yesterday. You
+  have {hours} hours.
+Fly {tonnes}t of {goods} to {dest} as if the cargo were on fire. You have
+  {hours} hours.
+Speed is everything. {tonnes} tonnes of {goods} for {dest}, inside {hours}
+  hours.
+
+twists::
+It may actually be on fire. Nobody checked.
+Every hour late costs the client money, and the client passes the cost on to
+  you.
+Do not stop to admire the view. No view is worth this.
+The client does not care about your fuel gauge.
+The last courier stopped to watch the <beast> migration. Do not be that
+  courier.
+
+done::
+On time, which at these rates is the least we expected.
+The buyer at {dest} had stopped looking at the clock. Then you arrived.
+{tonnes} tonnes of {goods}, delivered hot. The client is almost smiling.
+Fast enough. Next time, faster.
+
+Courier::
+# [COURIER] Courier: a package, which takes no room
+
+headlines::
+Sealed documents
+A package for {dest}
+Small parcel, fragile
+Urgent papers
+A letter for {dest}
+
+cores::
+A sealed package must reach {dest} within {hours} hours. It takes no room in
+  the hold.
+Carry this parcel to {dest} inside {hours} hours, and do not ask what is in
+  it.
+These documents are wanted at {dest} within {hours} hours.
+A small box with a large fee is bound for {dest}. You have {hours} hours.
+Many <beast>s died to bring us this information. Deliver it to {dest}.
+
+twists::
+The package hums like <sound>. This is probably normal.
+It is marked FRAGILE, THIS WAY UP and DO NOT SCAN, so do not scan it.
+It is either a love letter or a ransom note. Deliver it either way.
+It rattles. It did not rattle this morning.
+Somebody at the other end is about to have a very bad day.
+It may contain <contents>. It is better not to know.
+The client calls the package precious. Do not ask.
+Trust no one. The truth is out there, and so is the package.
+
+done::
+Delivered sealed, and nobody at {dest} asked what was inside. Neither should
+  you.
+The package has arrived, and so, slightly to our surprise, have you.
+Signed, sealed and delivered. Now forget all three.
+The recipient at {dest} read it and burned it. That means it was good news.
+
+Diplomatic pouch::
+# [DIPLOMAT] Courier: a pouch for an envoy; lateness is an incident
+
+headlines::
+Diplomatic pouch
+Sealed, for the envoy
+Embassy mail, {dest}
+
+cores::
+A diplomatic pouch must reach the envoy at {dest} within {hours} hours,
+  sealed and on time.
+The embassy at {dest} is waiting for this pouch, and will wait {hours} hours
+  at most.
+Carry the pouch to {dest} inside {hours} hours. More than one side is
+  watching for it.
+
+twists::
+It contains an apology. If it arrives late, it will need another.
+Arrive late and a declaration of friendship becomes a declaration of war.
+It holds a treaty of ninety pages, and one comma that could start a war.
+Diplomatic immunity covers the pouch. It does not cover you.
+The ambassador is pacing, and ambassadors hate pacing.
+It also holds a gift of <foods>, which must not be eaten on the way.
+
+done::
+The pouch reached {dest} unopened, and an incident has been avoided. You will
+  never know which.
+The envoy at {dest} has the pouch, and the war is postponed again.
+Delivered under diplomatic immunity, which covered the pouch and not you.
+The treaty is signed. Nobody read it, which is how treaties work.
+
+Passenger::
+# [PASSNGR] Courier: a passenger, who takes the hold
+
+headlines::
+{name}
+Passage, {name}
+{name}, {dest}
+
+cores::
+{name} wishes to travel to {dest} within {hours} hours. The journey should
+  take about {est} hours.
+{name} needs passage to {dest} and will not wait more than {hours} hours.
+{name} must be at {dest} in {hours} hours, on family business.
+{name} is going home to {dest}, and has {hours} hours to get there.
+
+twists::
+They will travel in your hold, as your ship has no seats.
+They are going to a funeral, possibly their own, the way you fly.
+They have never been off-world before, and have questions. Many questions.
+They get space-sick. The hold has been lined with plastic.
+They will talk the whole way, and there is no mute button.
+They are travelling with <a> <beast> that is not house-trained.
+They have packed a lunch of <foods>, and will be sharing it.
+
+done::
+{name} has left the ship, and taken a towel with them.
+{name} tipped nothing, complained about the food and left a review. Three
+  stars.
+{name} is safe at {dest}, and has asked never to see your hold again.
+{name} asked whether every flight smells of <foods>. Yours does now.
+
+VIP::
+# [VIP] Courier: a passenger who pays better, and is followed
+
+headlines::
+{name}, VIP
+An important passenger
+Charter, {name}
+
+cores::
+{name} must reach {dest} within {hours} hours, and has enemies who know it.
+{name} pays well for a quiet trip to {dest} inside {hours} hours.
+A person of some importance, {name}, requires passage to {dest} within
+  {hours} hours.
+{name}, <title> of the <hereian> <venue>, must be at {dest} within {hours}
+  hours.
+
+twists::
+It will not be a quiet trip.
+They are very important, according to them.
+They have asked for champagne. You have fuel.
+Several people at the other end want an autograph, or a head.
+They expect to arrive rested, fed and alive, in that order of importance.
+They travel with three bodyguards and a pet <beast>.
+
+done::
+{name} stepped off at {dest} without a scratch, which is more than can be said
+  for the ship.
+{name} has been delivered, and the people following them have been
+  disappointed.
+{name} called you adequate. Coming from {name}, that is a medal.
+A VIP alive at {dest} is worth more than a VIP anywhere else. Well flown.
+
+Supply::
+# [SUPPLY] Courier: goods we buy ourselves and bring
+
+headlines::
+Needed, {tonnes}t {goods}
+{goods} needed, {tonnes}t
+Supply run, {goods}
+
+cores::
+{dest} is short of {goods}. Bring {tonnes} tonnes, bought wherever you like,
+  within {hours} hours.
+Source {tonnes} tonnes of {goods} and deliver them to {dest} inside {hours}
+  hours.
+Find {tonnes}t of {goods} for {dest}. The market is yours, but the deadline
+  of {hours} hours is not.
+Winter is coming, and {dest} has no {goods} stockpiled. Bring {tonnes} tonnes before it arrives.
+
+twists::
+Morale there ran out at the same time as the {goods}.
+Buy low, fly fast, and send us the invoice.
+How you come by the cargo is between you and your conscience.
+The shortage has already caused a queue, a riot and a song.
+They have been living on <foods> since the last delivery.
+
+done::
+{tonnes} tonnes of {goods} in the stores at {dest}, and nobody will go without
+  this week.
+The quartermaster at {dest} has signed for the {goods}, and actually said
+  thank you.
+Stores full. The colony will live to complain another day.
+The {goods} arrived. The receipt for them is still being argued over.
+
+Salvage::
+# [SALVAGE] Courier: minerals or alloys, mined or scooped
+
+headlines::
+Salvage, {tonnes}t {goods}
+{goods}, any source
+Scrap run, {tonnes}t
+
+cores::
+Bring {tonnes} tonnes of {goods} to {dest} within {hours} hours. Mined,
+  scooped or salvaged, nobody asks.
+The yards at {dest} want {tonnes}t of {goods} inside {hours} hours, and
+  wreckage will do.
+{tonnes} tonnes of {goods} are wanted at {dest} within {hours} hours.
+
+twists::
+Where it came from is your business.
+One pilot's wreckage is another pilot's pension.
+The previous owners will not be needing it back.
+Chip it, scoop it or peel it off a wreck, as you prefer.
+The yard foreman pays extra for anything shaped like <a> <beast>.
+
+done::
+{tonnes} tonnes of {goods}, scraped from the void and sold at a profit. Ours.
+The yard at {dest} weighed it all twice. You were not short. They were
+  disappointed.
+Space junk, turned into money. The oldest trick there is.
+Delivered. The {goods} have been weighed, assayed and taxed.
+
+Survey::
+# [SURVEY] Courier: hours to spend in the destination's space
+
+headlines::
+Survey, {survey} hours
+Instrument run, {dest}
+Readings wanted, {dest}
+The stars are still there?
+
+cores::
+Spend {survey} hours in the space around {dest} with our instruments running,
+  then dock.
+Loiter in {dest} space for {survey} hours and let the recorders run.
+The University needs {survey} hours of readings from {dest}.
+Strange things are afoot at {dest}. Spend {survey} hours in its space finding out what.
+Too many secrets. Go and survey {dest} for {survey} hours.
+
+twists::
+Try not to be shot. Science thanks you.
+The readings are boring. The locals are not.
+Point the scanners at the sun, but do not look at it yourself.
+Count things. We will tell you which things later.
+The last survey found <a> <beast> living in the sensor housing. Check yours.
+Not all who wander are lost. Some are on the clock.
+
+done::
+{survey} hours of readings from {dest}, all of them dull. Dull is good.
+The survey is in. Nothing out there wants to eat us, this week.
+Your readings say {dest} is mostly empty. The cartographers are thrilled.
+The data is filed, and a clerk is already losing it.
+
+Patrol::
+# [PATROL] Bounty Hunter: pirates to kill in the destination's space
+
+headlines::
+Pirate cull, {count} kills
+Clear {dest} of pirates
+Pirate cull, {dest}
+
+cores::
+Pirates plague {dest}. Destroy {count} of them in its space within {hours}
+  hours, then dock.
+The trade lanes at {dest} need clearing. Kill {count} pirates there inside
+  {hours} hours.
+Thin out the pirates at {dest} by {count} within {hours} hours.
+
+twists::
+The pirates there have formed a union. Break it.
+Bring the kill records. We will check them.
+Each pirate you kill saves a freighter.
+The police are busy with paperwork, so do their job for them.
+Their leader flies a flag showing <a> <beast>. Aim for the flag.
+
+done::
+{count} pirates fewer at {dest}, and the traders there can breathe again.
+Patrol complete. The pirates at {dest} have been informed, permanently.
+{count} kills logged. The insurers send their regards, and no money.
+The lanes at {dest} are quiet. Enjoy it. It will not last.
+
+Bounty::
+# [BOUNTY] Bounty Hunter: a named pirate to kill
+
+headlines::
+Bounty on {name}
+Wanted, {name}
+{name}, dead
+
+cores::
+{name}, a pirate, was last seen at {dest}. Destroy the ship within {hours}
+  hours.
+The pirate {name} operates out of {dest}. Bring an end to it inside {hours}
+  hours.
+{name} is wanted for piracy, murder and bad manners, and was last seen at
+  {dest}.
+
+twists::
+The head is optional.
+They have killed eleven pilots. Do not be the twelfth.
+They send the police a postcard after every job. Send one back.
+The pensioners they robbed have pooled their money for this.
+They were last seen laughing. Stop that.
+They once stole an entire shipment of <foods>, and ate it.
+Violence is the last refuge of the incompetent. Your name came up.
+
+done::
+{name} is a cloud of debris over {dest}, and the bounty is yours.
+The warrant for {name} is closed. So is {name}.
+{name} will not be raiding anyone again. The <hereian> traders thank you.
+Confirmed kill on {name}. Somewhere, a wanted poster is being taken down.
+
+Contraband::
+# [CONTRBND] Covert: illegal goods to deliver
+
+headlines::
+{tonnes}t {goods}, quietly
+{tonnes}t, no manifest
+Unlisted goods, {tonnes}t
+
+cores::
+Carry {tonnes} tonnes of {goods} to {dest} within {hours} hours. The police
+  are not to know.
+{tonnes}t of {goods} for a friend at {dest}, inside {hours} hours. If you are
+  scanned, you never met us.
+Hide {tonnes} tonnes of {goods} under whatever you have, and get it to {dest}
+  within {hours} hours.
+
+twists::
+The manifest says <foods>. Look hungry if stopped.
+Smile at the Vipers.
+The friend has many friends, all of them armed.
+What customs do not scan cannot hurt you. What they do scan can.
+Keep your record as it is, which is to say dirty.
+If customs asks, these are not the goods they are looking for.
+
+done::
+{tonnes} tonnes of {goods} reached {dest}, and customs saw nothing. Customs
+  never does.
+The goods are delivered and so is the money. Neither ever existed.
+Our friends at {dest} have their {goods}. Forget their faces.
+Clean run. If anyone asks, you were hauling <foods>.
+
+Fugitive::
+# [FUGITIVE] Covert: a passenger fleeing the law
+
+headlines::
+A quiet passenger
+One way to {dest}
+Passage, no questions
+
+cores::
+{name} must leave tonight and reach {dest} within {hours} hours. The police
+  are looking.
+Get {name} to {dest} inside {hours} hours, and do not stop for the Vipers.
+{name} needs passage to {dest} within {hours} hours, and would rather not be
+  seen.
+
+twists::
+They did not do it. They say so, often.
+They are wanted in six systems and welcome in none.
+They have a new name, a new face and an old problem.
+They escaped with nothing but the clothes they stole.
+They are disguised as <a> <beast>. It is not a good disguise.
+The last checkpoint said they shall not pass. They passed.
+
+done::
+{name} is beyond the law's reach at {dest}. The law is furious. We are not.
+{name} has vanished at {dest}, which is what we paid for.
+The police have lost {name}, and found nothing on you. Well done.
+{name} sends their thanks, from an address that does not exist.
+
+# ============================================================================
+# THE CLASSIFIED JOBS [CLASSIFD], Covert: the headline is the government's
+# euphemism, and a removal's core is the government's wet work (above)
+# ============================================================================
+
+Covert delivery::
+# a package, with hunters on the way
+
+headlines::
+A package, no questions
+Sealed case, much wanted
+Hand luggage, hunted
+A parcel nobody sent
+Do not open
+Fragile, and followed
+
+cores::
+Carry this to {dest} within {hours} hours. Others want it, and they will come
+  for it.
+A package that someone will kill for must reach {dest} inside {hours} hours.
+Deliver the case to {dest} within {hours} hours. This package does not exist.
+
+twists::
+It ticks. Do not ask why it ticks.
+If it starts to beep, deliver it faster.
+The courier before you called this easy money. We buried him with it.
+You will be followed. Do not look back. Actually, do look back, and shoot.
+It hums like <sound>, which is how you know it is the right case.
+The last courier said it was a trap. Nobody listened.
+Trust no one. That includes us.
+
+done::
+The package has been delivered. It was never here, and neither were you.
+Delivered. Whoever was hunting it has gone home empty handed.
+The recipient at {dest} checked the seals, nodded once, and vanished.
+It stopped ticking when it arrived. We choose to take that as a good sign.
+
+Recovery::
+# a canister to find and scoop
+
+headlines::
+Lost property
+Finders keepers
+A canister, unclaimed
+Salvage opportunity
+Something to scoop
+Flotsam of interest
+
+cores::
+A canister was lost in the space around {dest}. Find it and scoop it within
+  {hours} hours.
+A black box drifts somewhere near {dest}. Bring it back inside {hours} hours.
+Something valuable fell out of a ship at {dest}, and we want it back within
+  {hours} hours.
+
+twists::
+The ship around it went missing too.
+Our last pilot was sent for it. Be better than our last pilot.
+It is booby-trapped, probably. Scoop it gently.
+A crowd of other people are looking for it.
+It may contain <contents>. Do not open it to find out.
+
+done::
+Recovered, and back where it belongs, with us.
+The canister is ours again. What was in it is still none of your business.
+Finders keepers. You found it, we keep it.
+The canister is back, scratched but sealed. Thank you for not opening it.
+
+Extraction::
+# a passenger who is pursued
+
+headlines::
+A passenger, discreetly
+A one way ticket out
+Someone needs a lift
+A quiet departure
+A defection, pending
+A lift, with company
+
+cores::
+{name} must be taken off {dest} within {hours} hours, and will be followed.
+Lift {name} out of {dest} inside {hours} hours. Expect pursuit.
+{name} is waiting at {dest} with a suitcase and a very short fuse. You have
+  {hours} hours.
+A cyborg is hunting {name}. It cannot be bargained or reasoned with. Go to {dest} and extract {name}. You're their only hope.
+
+twists::
+They know too much, and so do the people chasing them.
+They are defecting with a head full of secrets. Keep the head attached.
+The last extraction from there went badly, and they were the reason.
+Get them out before someone gets them out of everywhere.
+They will be disguised as <a> <beast>. Try not to shoot it.
+Consider this a no-win scenario. Win it anyway.
+
+done::
+{name} is out, and the people who wanted them are still looking.
+{name} is safe, and talking. We are listening.
+{name} has been extracted, very nearly in one piece.
+{name} asked if it is always like that. Tell them yes.
+
+Interception::
+# a courier ship to kill, and what it drops to scoop
+
+headlines::
+Mail to stop
+A delivery, cancelled
+Postage due
+Mail, undelivered
+A courier, unwelcome
+Signature required
+
+cores::
+A courier ship leaves {dest} with something we want. Destroy it within
+  {hours} hours and scoop what it drops.
+Intercept the courier out of {dest} inside {hours} hours. What it carries is
+  ours now.
+Somebody at {dest} is sending mail we do not like. Stop the courier within
+  {hours} hours.
+A pirate radio at {dest} thinks we cannot stop the signal. We can. Destroy its courier within {hours} hours.
+
+twists::
+Their delivery is late. Make it later.
+The courier is only doing their job. So are you.
+It flies fast and trusts its shields. Teach it humility.
+Return to sender, in pieces.
+Its cargo is listed as <contents>. That is a lie.
+
+done::
+The courier is space dust, and the mail is ours. Return to sender.
+Message intercepted. The sender will be wondering for a very long time.
+The courier never delivered, and the canister is in our hands. Good.
+Postage due, and paid in full by the courier.
+
+Dangerous::
+# a destination that is an anarchy: this twist replaces the job's own, every
+# time, and the job pays a tenth more. Any job, so {dest} and {hours} only.
+
+lines::
+One does not simply walk into {dest}. Nobody walks out, either.
+Nobody governs {dest}. Plenty of people shoot there.
+Here be dragons. At {dest}, the dragons have lasers.
+We have added danger money. We have not added a funeral.
+Pilots who go to {dest} come back rich, or in pieces, or not at all.
+The last courier to {dest} sent one message. It was mostly screaming.
+Keep your shields up and your expectations low. It is {dest}.
+{dest} has no police, no law and no mercy. It does have a docking fee.
+
+In flight::
+# the space view's message when a contract's ship comes into the sky, one of
+# the four lines picked at random each time; the game shows it in capitals.
+# Not sentences (no full stop needed); {name} (the target) in target:: only.
+
+target::
+{name} is on the scanner
+Target sighted, {name}
+There you are, {name}
+{name} has seen you too
+
+courier ship::
+Courier on the scanner
+You've got mail
+Special delivery, inbound
+The post is in. Return to sender
+
+canister::
+Canister on the scanner
+Something shiny on the scanner
+The canister is out there
+Lost property, found
+
+pursuers::
+You were followed
+Company at the exit
+They knew you were coming
+I have a bad feeling about this
+
+police::
+Vipers on intercept
+The law has caught up
+Police! Keep the engines hot
+Pull over, pilot
+
+Sign-offs::
+# a classified request's closing, one time in two
+
+lines::
+This conversation did not happen.
+Payment in used notes, from a man you will not meet.
+The flowers are extra.
+Burn this message, then burn the ashes.
+If anyone asks, you were fishing.
+We were never here, and neither were you.
+Wipe your logs, then wipe them again.
+Your fee is in a locker. The key is in another locker.
+Eat this message. It tastes faintly of <foods>.
+
+# ============================================================================
+# WORDS: the goat soup tables, exactly five options each
+# ============================================================================
+
+Words::
+
+adj::
+golden
+enormous
+ceremonial
+slightly damp
+<hereian>
+
+beast::
+goat
+<coined>
+shrew
+<adj> slug
+<hereian> bat
+
+foods::
+potatoes
+<beast> steaks
+<coined> fritters
+<adj> turnips
+ration biscuits
+
+regalia::
+hat
+moustache
+<hereian> medal
+<adj> cape
+portrait
+
+grievance::
+horse
+sonnet
+<hereian> wedding
+<adj> wine stain
+<beast>
+
+debt::
+a great deal of money
+<a> <beast> and an apology
+the boss's favourite <regalia>
+two thousand credits
+<a> <adj> favour
+
+venue::
+opera
+casino
+zoo
+<coined> market
+tax office
+
+title::
+Deputy Keeper
+Assistant Treasurer
+Grand Taster
+Under-Secretary
+Honorary Warden
+
+speciality::
+the <hereian> tree grub
+<beast> soup
+the <beast> races
+<coined> brandy
+the <beast> of <here>
+
+sound::
+<a> <beast>
+<a> <adj> choir
+a dentist's drill
+the <hereian> anthem
+a distant argument
+
+contents::
+<foods>
+<a> <beast>
+the <hereian> crown jewels
+somebody's <regalia>
+nothing at all, which is worse

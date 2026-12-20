@@ -34,7 +34,7 @@ Each row is one offer:
 
 | Column | What it shows |
 | --- | --- |
-| TYPE | The job's label. Classified work shows only `CLASSIFD`; the job itself is described on its detail screen. |
+| TYPE | What type of job the contract is. Classified work shows only `CLASSIFD`. For further details on the contract, access the detail screen. |
 | SYSTEM | The destination. |
 | EXPIRES | The time allowed, in game hours to a tenth. |
 | OFFER | The fee, paid on completion. `N/A` means you cannot take it right now; its detail screen says why. |

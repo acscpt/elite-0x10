@@ -69,6 +69,8 @@ The navigation computer has been upgraded so that it can also plan a route. Plac
 
 Pressing <kbd>2</kbd> plots the shortest route with the fewest jumps. The target, the number of jumps and the next jump are shown beneath the chart.
 
+Pressing the same key again clears the route, and pressing the other key switches to that kind of route instead.
+
 <p align="center">
   <img src="../images/chart.png" width="45%" alt="The galactic chart with the safest route from Lave to Diedar plotted, 13 jumps">
 </p>
@@ -115,7 +117,15 @@ Pressing <kbd>F9</kbd> brings up your Inventory screen, listing your fuel, cash 
 
 ### Saving
 
-Pressing <kbd>[</kbd> or <kbd>@</kbd> will bring up the Disk Access screen. From here you can save your progress.
+Pressing <kbd>[</kbd> or <kbd>@</kbd> will bring up the Disk Access terminal when docked at a space station.
+
+From here you can save your commander's progress, load a previously saved commander, query disk contents for commander files or load a default commander.
+
+Move the highlight bar with <kbd>&uarr;</kbd> and <kbd>&darr;</kbd> and press <kbd>RETURN</kbd> to choose an option, or press the option's number.
+
+<p align="center">
+  <img src="../images/disk_access.png" width="45%" alt="The Disk Access menu, with Save Commander JAMESON highlighted">
+</p>
 
 ## Space flight
 

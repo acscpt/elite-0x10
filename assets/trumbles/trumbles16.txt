@@ -1,0 +1,4 @@
+IDLE 6
+WALK 6
+HOP 5
+BLINK 5

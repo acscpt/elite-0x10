@@ -34,7 +34,7 @@ Find them on the X16 forums and Discord.
 
 - This project uses Mark Moxon's annotated source but is not affiliated with or endorsed by Mark. It is offered in the same educational and non-profit spirit as Mark's.
 
-- ZSMKit is used under the MIT licence.
+- ZSMKit is used under the [MIT licence](third-party-licences.md).
 
 - This manual is copyright (c) 2026 Heisenberg, and is released under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Licence](https://creativecommons.org/licenses/by-nc-sa/4.0/). The licence covers the manual's own text, and not the names, artwork and screens that come from Elite.
 

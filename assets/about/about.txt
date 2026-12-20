@@ -1,0 +1,42 @@
+  *---- E L I T E*   0 x 1 0 *----*
+
+   a #Commander X16# port by
+   _Heisenberg_ (_acscpt_)
+      ~elite-0x10.com~
+
+    Version {version}
+
+   %Space is unforgiving; only a few endure...%
+
+  Elite (c) Acornsoft 1984/1986
+    by *Ian Bell* and *David Braben*
+
+This is my homage to Elite, the original open-universe space combat and trading game, first released on the BBC Micro.
+
+This version is built on the BBC Master Elite source, with much of the original code running as-is on the #X16#, plus many new enhancements.
+
+None of this would have been possible without *Mark Moxon*'s superb annotated source code at ~www.bbcelite.com~. Visit the site and watch *Mark*'s Explaining Elite talks on the *ABug* YouTube channel ~youtube.com/@ABugEvents~.
+
+Thanks to:
+ - *Ian Bell* and *David Braben*
+ - Acornsoft
+ - *Mark Moxon* and ~bbcelite.com~
+ - *Angus Duggan* (Elite-A)
+ - ~stardot.org.uk~
+ - ~cx16forum.com~
+
+Special thanks for real-hardware testing and support
+ - *Joe Burks* (aka _Wavicle_), VERA guru
+ - _Xiphod_
+ - _Mooinglemur_ for *ZSMKit* ~github.com/mooinglemur/zsmkit~
+
+Find them on the X16 forums and Discord.
+
+   Commander *Heisenberg*
+   ~www.elite-0x10.com~
+   ~youtube.com/@Elite-0x10~
+   ~github.com/acscpt/elite-0x10~
+
+  %Do you have what it takes to be...%
+
+       %Elite?%

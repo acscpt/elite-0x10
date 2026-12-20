@@ -1,0 +1,19 @@
+# The comms terminal's message (x16-comms.asm): tools/build_comms.py
+# encodes this into out/comms_text.inc.
+# Markup: {NAME} the commander's name; {a} the spans (white), {w} the body
+# (light blue), {d} dim (dark blue); {p} a beat. A blank line is an empty
+# row; every other line word-wraps at 38 columns (a one-cell margin each
+# side). Lines starting # are comments.
+
+Greetings, Commander {a}{NAME}{w}.
+
+Your progress has been monitored with interest. Now that you have attained the rank of {a}DANGEROUS{w}, certain parties consider you ready for a larger, more dangerous universe.
+
+Commander, there are four hundred billion stars that lay beyond. Set your course when ready, we will know you by your reputation.{p}{p}{p}{p}
+
+{a}Elite Dangerous
+{a}Frontier Developments
+
+{d}NAV BEACON: {a}www.elitedangerous.com
+
+{w}MESSAGE ENDS
