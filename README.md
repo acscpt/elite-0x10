@@ -1,5 +1,7 @@
 # ![elite 0x10: BBC Master Elite for the Commander X16](docs/images/elite-0x10-banner-wide.png)
 
+[![Release](https://img.shields.io/github/v/release/acscpt/elite-0x10)](https://github.com/acscpt/elite-0x10/releases/tag/v1.0) [![Downloads](https://img.shields.io/github/downloads/acscpt/elite-0x10/v1.0/elite-0x10-1.0.zip?label=downloads&displayAssetName=false)](https://github.com/acscpt/elite-0x10/releases/tag/v1.0)
+
 <table><tr><td width="2000">
   <ol><li>This is a <b>fan-made, free and non-commercial</b> homage to the original Elite.</li>
   <li>All original rights remain with their respective owners: see the <a href="#acknowledgements">Acknowledgements</a>.</li></ol>

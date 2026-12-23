@@ -47,7 +47,7 @@
 ; The interrupt fires at the start of the line it names, but the palette write
 ; lands part-way across that line, as it takes the interrupt's latency, the
 ; KERNAL's trampoline and the first few instructions of the handler to get
-; there, about 50 to 70 of the line's 254 cycles. So DASH_IRQLINE names output
+; there, about 70 to 80 of the line's 256 cycles. So DASH_IRQLINE names output
 ; line 366, the first line of the view's row 183, which is one row above the
 ; dashboard (each game row is two output lines). The tear lands on the view's
 ; last row instead of the dashboard's bright top edge, and as that row is almost

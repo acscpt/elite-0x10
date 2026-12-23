@@ -277,8 +277,8 @@ lcd_view_maybe_body:
 
 ; ---------------------------------------------------------------------------
 ; lcd_fill_view / lcd_span_fill - paint the VIEWPORT rows of the current draw
-;   buffer as the dashboard's own screen: entry 14 with black on every other
-;   row, so the panel and the area above it read as one continuous LCD.
+;   buffer as the dashboard's own screen: entry 8 (S_LCD) with black on every
+;   other row, so the panel and the area above it read as one continuous LCD.
 ;
 ;   Same engine as fx_clear_band - FX cache-write, flushes of 4 bytes per row -
 ;   with the cache RELOADED each row. That is what buys the scanlines. The

@@ -995,12 +995,13 @@ X_FLAGS     = 1                    ; The offset of the flags. Bit 0 is kept for
                                    ; ever be needed; the intention is that one
                                    ; never is
 
-X_TP2       = 2                    ; The offset of mission status 2, which works
-                                   ; like TP: bits 0-1 are the Supernova, bits
-                                   ; 2-3 the Cloaking Device and bits 4-5 the
-                                   ; Thargoid Invasion, and in each pair the low
-                                   ; bit means that the mission is in progress
-                                   ; and the high bit that it is complete
+X_TP2       = 2                    ; The offset of mission status 2: bits 0-1
+                                   ; are the Supernova, bits 2-3 the Cloaking
+                                   ; Device and bits 4-5 the Thargoid Invasion.
+                                   ; Each pair is %00 before the mission, %01
+                                   ; while it is in progress, %11 once it is
+                                   ; done but before the debriefing, and %10
+                                   ; when it is finished
 
 X_NOVA      = 3                    ; The offset of the Supernova's system
                                    ; number, followed by its galaxy number
@@ -1010,8 +1011,8 @@ X_INVA      = 5                    ; The offset of the Thargoid Invasion's
                                    ; number
 
 X_EQ2       = 7                    ; The offset of the new equipment: bit 0 is
-                                   ; the E.C.M. jammer and bit 1 the cloaking
-                                   ; device
+                                   ; the E.C.M. jammer, bit 1 the cloaking
+                                   ; device and bit 2 the Stellar Compass
 
 X_MISS      = 8                    ; The offset of eight bytes kept for the
                                    ; missions. In the first of them: bit 0 is

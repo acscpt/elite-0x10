@@ -599,7 +599,7 @@ bevel_addr:
         sta     VERA_ADDR_H
         rts
 
-; bevel_show / bevel_hide - write z (byte 6) for all fourteen bevel sprites
+; bevel_show / bevel_hide - write z (byte 6) for every bevel sprite
 bevel_show:
         ldy     #$08               ; z=2
         bra     bevel_setz
@@ -646,7 +646,7 @@ dashstatic_addr:
         sta     VERA_ADDR_H
         rts
 
-; dashstatic_show / dashstatic_hide - write z (byte 6) for both label sprites
+; dashstatic_show / dashstatic_hide - write z (byte 6) for every label sprite
 dashstatic_show:
         ldy     #$08               ; z=2
         bra     dashstatic_setz
@@ -692,7 +692,7 @@ mnem_addr:
         sta     VERA_ADDR_H
         rts
 
-; mnemonic_show / mnemonic_hide - write z (byte 6) for the four indicator sprites
+; mnemonic_show / mnemonic_hide - write z (byte 6) for every indicator sprite
 mnemonic_show:
         ldy     #$08               ; z=2
         bra     mnem_setz
