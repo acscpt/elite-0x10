@@ -32,9 +32,9 @@
  .include "elite-build-options.asm"
 
 ; [boundary-exports] game labels reached by the boot stub / HAL:
-.export MESS, DEATH, DLY, BPRNT, DELAY, MT15, WSCAN, gov, TT22, RDKEY, STATUS, DTW4, DTW5, BUF, EXNO2, wW, TT18, ghy_go, nova_jmp, STARS, K_pct, stn_wpls, stn_nwsps, pod_bne, NWSPS, SFS2, TT68, TT60, TTX69, pr6, TT162, LASNO, FRMIS, de, SPIN, SFS1, MA65, cou_jsr, FRCE, FIST, TT69, DOXC, TT26, TT24, QQ6, Ze, NWSHP, MLOOP, TA19, ECBLB2, RES2, NEWB, MANY, POW, Armlas, Mlas, TT67, plf2, GCNT, DETOK3, LOOK1, VOL, BOMB, DNOIZ, commbuf, QQ9, QQ10, QQ0, QQ1, QQ21, cpl, TITLE, M_pct, FRCE_body, BEGIN, CHPR, RR4, RRNEW, DETOK_body, DETOK3_body, ex_body, PAUSE_body, MVS5, GOIN, HALL, HAS1, ZINF, LL9, BPRNT_body, PDESC_body, CIRCLE2_body, CATF, RETURN, DETOK, QQ14, CABTMP, GNTMP, ALTIT, FLH, TRIBBLE, TP, CASH, YESNO, BAY, NOMSL, auto, LASLI2, TT66, QQ8, QQ22, CTRLmc, PATG, RAND, JUNK, FRIN, MJ, ADDK, SYL, MULT3, MVT3, MLTU2, MVT6, PL9_body, PL82_body, PLS1_body, SUN_body, FLFLLS, DORND, SQUA2, MULTU, PLF8, QQ2, QQ16, shpcol, VIEW, LASER, SWAP, LSX2, LSY2, logL, log, TT27, TT147, pr2, TT152, pr5, GC2, var, QQ23, QQ24, QQ26, QQ20, AVL, QQ25, NLIN, NLIN4, NLIN3, BUF, tnpr, GCASH, LCASH, MCASH, QQ29, BEEP, BOOP, TT219, tek, TRADEMODE, msblob, CRGO, ECM, BST, ESCP, ENGY, DKCMP, GHYP, TT103, TT111, CLYNS, TT11, WPLS2, PDESC, PLS22, CIRCLE, FMLTU, ARCTAN, TIDY, t, TALLY, TRADEMODE2, EXS1, COMX, COMY, COMC, COMPAS, SSPR, SPS1, TAS2, SVE_cold
+.export MESS, DEATH, DLY, BPRNT, DELAY, MT15, WSCAN, gov, TT22, RDKEY, STATUS, DTW4, DTW5, BUF, EXNO2, wW, TT18, ghy_go, nova_jmp, STARS, K_pct, stn_wpls, stn_nwsps, pod_bne, NWSPS, SFS2, TT68, TT60, TTX69, pr6, TT162, LASNO, FRMIS, de, SPIN, SFS1, MA65, cou_jsr, FRCE, FIST, TT69, DOXC, TT26, TT24, QQ6, Ze, NWSHP, MLOOP, MVEIT, TA19, ECBLB2, RES2, NEWB, MANY, POW, Armlas, Mlas, TT67, plf2, GCNT, DETOK3, LOOK1, VOL, BOMB, DNOIZ, commbuf, QQ9, QQ10, QQ0, QQ1, QQ21, cpl, TITLE, M_pct, FRCE_body, BEGIN, CHPR, RR4, RRNEW, DETOK_body, DETOK3_body, ex_body, PAUSE_body, MVS5, GOIN, HALL, HAS1, ZINF, LL9, BPRNT_body, PDESC_body, CIRCLE2_body, CATF, RETURN, DETOK, QQ14, CABTMP, GNTMP, ALTIT, FLH, TRIBBLE, TP, CASH, YESNO, BAY, NOMSL, auto, LASLI2, TT66, QQ8, QQ22, CTRLmc, PATG, RAND, JUNK, FRIN, MJ, ADDK, SYL, MULT3, MVT3, MLTU2, MVT6, PL9_body, PL82_body, PLS1_body, SUN_body, FLFLLS, DORND, SQUA2, MULTU, PLF8, QQ2, QQ16, shpcol, VIEW, LASER, SWAP, LSX2, LSY2, logL, log, TT27, TT147, pr2, TT152, pr5, GC2, var, QQ23, QQ24, QQ26, QQ20, AVL, QQ25, NLIN, NLIN4, NLIN3, BUF, tnpr, GCASH, LCASH, MCASH, QQ29, BEEP, BOOP, TT219, tek, TRADEMODE, msblob, CRGO, ECM, BST, ESCP, ENGY, DKCMP, GHYP, TT103, TT111, CLYNS, TT11, WPLS2, PDESC, PLS22, CIRCLE, FMLTU, ARCTAN, TIDY, t, TALLY, TRADEMODE2, EXS1, COMX, COMY, COMC, COMPAS, SSPR, SPS1, TAS2, SVE_cold
 .exportzp U, ENERGY, ECMA, SC, K4, XX16, K5, K6, T, YSAV, LSP, NOSTM, LAS, KL, XSAV, messXC, KY17, KY14, KY18, KY15, KY20, KY7, KY5, KY6, KY19, KY12, KY2, KY16, KY3, KY4, KY1, KY13, DL, XC, YC, QQ17, K3, X1, Y1, X2, Y2, COL, LSNUM, QQ15, QQ19, YY, Q, V, K, K2, P, DELTA, ALP1, ALP2, BETA, BET1, BET2, FSH, ASH, ENERGY, RAT2, XX0, INWK, T1, XX15, XX12
-.import cloak_hyp_x16, stat_head_x16, stat_cloak_x16, cloak_key_x16, cloak_drain_x16, cloak_seen_x16, cloak_ecma_x16, cloak_las_x16, cloak_msl_x16, cloak_bomb_x16, cloak_ouch_x16, cou_spawn_x16, cou_plt_x16, cou_oil_x16, cou_scoop_x16, trumb_pod_x16, nova_mj_x16, nova_crgo_x16, nova_kg_x16, nova_cargo_x16, nova_tick_x16, mess_tok_x16, jam_lost_x16, inv_ze_x16, inv_safe_x16, inv_sspr_x16, inv_sst_x16, inv_msl_x16, inv_kill_x16, jam_x16, inv_arrive_x16, inv_newb_x16, inv_launch_x16, stat_ecm_x16, trumb_cook_x16, trumb_offer_x16, dasc_hl_x16, chpr_hl_x16, hl_toggle_x16, mus_docked_x16, mus_title_x16, hyp_sel_x16, hyp_selc_x16, hyp_fuel_x16, route_reset_x16, ext_call, lasli_defer_x16, hyp_view_x16, hyp_engage_x16, hyp_fkey_x16, ghy_press_x16, ghy_end_x16, ghy_clear_x16, con_mj_x16, con_pause_x16, con_launch_x16, con_kill_x16, con_mkill_x16, con_rm_x16, mess_ctr_x16, bomb_loin_x16, ll9_title_seam, mloop_seam, pdt_screen_x16, hang_arrive_x16, hang_bay_x16, hang_pod_x16, death_mpct_x16, bay_dock_x16, hyp_dash_x16, hyp_range_x16, comp_vec_x16, dock_ctr_x16, about_x16, disk_menu_x16, mess_wipe_x16, banner_black_x16, tw_rdkey_x16, brief_comms_x16, shpcol_x16, lasli_blast_x16, lasli_colr_x16, lasli_col48_x16, ws_dust_x16, excol_type_x16, comms_check_x16, enemy_beam_x16, fov_cmp_x16, fovz_lo, fovz_hi, beam_right_x16, exs1w_x16, shppt_cull_x16, shpt_put_x16, chkon_lx_x16, text_jw, text_jw1, nlin_x2_x16, sve_narrow_x16, cats_narrow_x16, mkt_screen_cold, mkt_key_x16, jw_ldy_x16, jw_at_x16, jw_rem_x16, gal_frame_x16, loc_frame_x16, sve_rule_x16, menubox_x16, sne_tab, act_tab, mv40_rev_x16, mveit5_rev_x16, find_fail_x16
+.import cloak_hyp_x16, stat_head_x16, stat_cloak_x16, cloak_key_x16, cloak_drain_x16, cloak_seen_x16, cloak_ecma_x16, cloak_las_x16, cloak_msl_x16, cloak_bomb_x16, cloak_ouch_x16, cou_spawn_x16, cou_plt_x16, cou_oil_x16, cou_scoop_x16, trumb_pod_x16, nova_mj_x16, nova_crgo_x16, nova_kg_x16, nova_cargo_x16, nova_tick_x16, mess_tok_x16, jam_lost_x16, inv_ze_x16, inv_safe_x16, inv_sspr_x16, inv_sst_x16, inv_msl_x16, inv_kill_x16, jam_x16, inv_arrive_x16, inv_newb_x16, inv_launch_x16, stat_ecm_x16, trumb_cook_x16, trumb_offer_x16, dasc_hl_x16, chpr_hl_x16, hl_toggle_x16, mus_docked_x16, mus_title_x16, hyp_sel_x16, hyp_selc_x16, hyp_fuel_x16, route_reset_x16, ext_call, lasli_defer_x16, hyp_view_x16, hyp_engage_x16, hyp_fkey_x16, ghy_press_x16, ghy_end_x16, ghy_clear_x16, con_mj_x16, con_pause_x16, con_launch_x16, con_kill_x16, con_mkill_x16, con_rm_x16, mess_ctr_x16, bomb_loin_x16, ll9_title_seam, mloop_seam, pdt_screen_x16, hang_arrive_x16, hang_bay_x16, hang_pod_x16, hang_park_place, title_nwshp, title_mveit, title_seam, death_mpct_x16, bay_dock_x16, hyp_dash_x16, hyp_range_x16, comp_vec_x16, dock_ctr_x16, about_x16, disk_menu_x16, mess_wipe_x16, banner_black_x16, tw_rdkey_x16, brief_comms_x16, shpcol_x16, lasli_blast_x16, lasli_colr_x16, lasli_col48_x16, ws_dust_x16, excol_type_x16, comms_check_x16, enemy_beam_x16, fov_cmp_x16, fovz_lo, fovz_hi, beam_right_x16, exs1w_x16, shppt_cull_x16, shpt_put_x16, chkon_lx_x16, text_jw, text_jw1, nlin_x2_x16, sve_narrow_x16, cats_narrow_x16, mkt_screen_cold, mkt_key_x16, jw_ldy_x16, jw_at_x16, jw_rem_x16, gal_frame_x16, loc_frame_x16, sve_rule_x16, menubox_x16, sne_tab, act_tab, mv40_rev_x16, mveit5_rev_x16, find_fail_x16
 .include "bdata_addr.inc"
 
 
@@ -1282,6 +1282,9 @@ NOSTM:
 
 ; [stripped]  ORG $0100              ; Set the assembly address to $0100
 .segment "CODE"
+
+; [scaffold-patch] XX3: -> .segment "BOOTBSS" (+2 lines): the XX3 heap is placed over the boot code in main memory, which has finished by the time the game starts, and the boot zeroes it
+.segment "BOOTBSS"
 
 XX3:
 
@@ -10283,6 +10286,11 @@ HME5:
 
 .segment "CODE"
 
+
+; [bank-move] HATB -> BANK_HANGAR, NO STUB: every caller is moved code, calling HATB_cold.
+
+.segment "HANGBANK"
+
 ; ******************************************************************************
 ;
 ;       Name: HATB
@@ -10312,7 +10320,7 @@ HME5:
 ;
 ; ******************************************************************************
 
-HATB:
+HATB_cold:
 
                         ; Hangar group for X = 0
                         ;
@@ -10459,7 +10467,7 @@ HAL8:
 
 HAL9:
 
- LDA HATB,X             ; Copy the X-th byte of HATB to the Y-th byte of XX15,
+ LDA HATB_cold,X             ; Copy the X-th byte of HATB to the Y-th byte of XX15,
  STA XX15,Y             ; as described above
 
  INX                    ; Increment X to point to the next byte in HATB
@@ -10473,7 +10481,8 @@ HAL9:
  PHA                    ; call to HAS1 (as it contains the index of the next
                         ; byte in HATB
 
- JSR HAS1               ; Call HAS1 to draw this ship in the hangar
+; [scaffold-patch] JSR HAS1 -> JSR hang_park_place: HALL runs in the hangar bank, so HAS1 is called with the blueprints mapped around it
+ JSR hang_park_place               ; Call HAS1 to draw this ship in the hangar
 
  PLA                    ; Restore the value of X, so X points to the next byte
  TAX                    ; in HATB after the three bytes we copied into XX15
@@ -10506,7 +10515,8 @@ HA7:
  ADC #SH3               ; which is the ship type of a Sidewinder, Mamba, Krait
  STA XX15+2             ; or Adder
 
- JSR HAS1               ; Call HAS1 to draw this ship in the hangar, with the
+; [scaffold-patch] JSR HAS1 -> JSR hang_park_place: HALL runs in the hangar bank, so HAS1 is called with the blueprints mapped around it
+ JSR hang_park_place               ; Call HAS1 to draw this ship in the hangar, with the
                         ; following properties:
                         ;
                         ;   * Random x-coordinate from -63 to +63
@@ -10527,6 +10537,9 @@ HA9:
 
  JMP HANGER             ; Call HANGER to draw the hangar background and return
                         ; from the subroutine using a tail call
+
+
+.segment "CODE"
 
 ; ******************************************************************************
 ;
@@ -17245,7 +17258,12 @@ TT83:
 
 .segment "CODE"
 
-TT126:
+
+; [bank-move] TT126 -> BANK_SCREENS, NO STUB: every caller is moved code, calling TT126_cold.
+
+.segment "SCRBANK"
+
+TT126_cold:
 
  LDA #104               ; Set QQ19 = 104, for the x-coordinate of the centre of
  STA QQ19               ; the fixed circle on the Short-range Chart
@@ -17281,7 +17299,7 @@ TT126:
 TT14:
 
  LDA QQ11               ; If the current view is the Short-range Chart, which
- BMI TT126              ; is the only view with bit 7 set, then jump up to TT126
+ BMI TT126_cold              ; is the only view with bit 7 set, then jump up to TT126
                         ; to draw the crosshairs and circle for that view
 
                         ; Otherwise this is the Long-range Chart, so we draw the
@@ -17384,6 +17402,9 @@ TT128:
  JMP CIRCLE2            ; Jump to CIRCLE2 to draw a circle with the centre at
                         ; (K3(1 0), K4(1 0)) and radius K, returning from the
                         ; subroutine using a tail call
+
+
+.segment "CODE"
 
 
 ; [bank-move] TT219 -> BANK_DOCKED: the section below is
@@ -27779,6 +27800,19 @@ tZ:
 
 .segment "CODE"
 
+
+; [bank-move] TITLE -> BANK_SCREENS: the section below is
+; resident in bank 3 (SCRBANK); this stub brackets every call
+; through x16-bank's shared bank_call (A, X, Y survive; the
+; in-RAM bank stack nests).
+TITLE:
+        .import bank_call
+        jsr     bank_call
+        .word   TITLE_cold
+        .byte   3                  ; BANK_SCREENS
+
+.segment "SCRBANK"
+
 ; ******************************************************************************
 ;
 ;       Name: TITLE
@@ -27814,7 +27848,7 @@ tZ:
 ;
 ; ******************************************************************************
 
-TITLE:
+TITLE_cold:
 
  STY distaway           ; Store the ship distance in distaway
 
@@ -27862,7 +27896,8 @@ TITLE:
                         ; case
 
  LDA TYPE               ; Set up a new ship, using the ship type in TYPE
- JSR NWSHP
+; [scaffold-patch] JSR NWSHP -> JSR title_nwshp: TITLE runs in the screens bank, so NWSHP is called with the blueprints bank mapped
+ JSR title_nwshp
 
  LDA #6                 ; Move the text cursor to column 6
  STA XC
@@ -27924,7 +27959,8 @@ TLL2:
 
 TL1:
 
- JSR MVEIT              ; Move the ship in space according to the orientation
+; [scaffold-patch] JSR MVEIT -> JSR title_mveit: TITLE runs in the screens bank, so MVEIT is called with the blueprints bank mapped
+ JSR title_mveit              ; Move the ship in space according to the orientation
                         ; vectors and the new value in z_hi
 
  LDX distaway           ; Set z_lo to the distance value we passed to the
@@ -27935,8 +27971,8 @@ TL1:
 
  STA INWK+3             ; Set y_lo = 0, so the ship remains in the screen centre
 
-; [scaffold-patch] JSR LL9 -> JSR ll9_title_seam: F1 - the title loop frame seam (present, then draw the ship)
- JSR ll9_title_seam                ; Call LL9 to display the ship
+; [scaffold-patch] JSR LL9 -> JSR title_seam: F1 - the title loop frame seam (present, then draw the ship), through x16-screens' title_seam, which maps the blueprints bank around ll9_title_seam, as TITLE runs in the screens bank
+ JSR title_seam                ; Call LL9 to display the ship
 
 ; [scaffold-patch] DEC MCNT -> DEC MCNT (and the 10 lines after it): the joystick path: the title waits for a key, with no fire-button check
  DEC MCNT               ; Decrement the main loop counter
@@ -27950,6 +27986,9 @@ TL1:
 
 ; [scaffold-patch] RTS -> RTS (and the 3 lines after it): the joystick path: TL3, which turned the joystick on when fire was pressed at the title, goes
  RTS                    ; Return from the subroutine
+
+
+.segment "CODE"
 
 
 ; [bank-move] CHECK -> BANK_DOCKED, NO STUB: every caller is moved code, calling CHECK_cold.
@@ -33885,6 +33924,8 @@ MV30:
 
 MV43:
 
+; [scaffold-patch] LDA K2+1 -> SEC (+1 lines): the subtraction starts with the C flag set, which the original leaves out
+ SEC
  LDA K2+1               ; Reversing the logic above, we need to subtract P(2 1)
  SBC P+1                ; and K2(3 2 1) to calculate K2(2 1) - P(2 1), so this
  STA INWK+3             ; sets (y_hi y_lo) = K2(2 1) - P(2 1)

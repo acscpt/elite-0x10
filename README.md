@@ -7,7 +7,7 @@
   <li>All original rights remain with their respective owners: see the <a href="#acknowledgements">Acknowledgements</a>.</li></ol>
 </td></tr></table>
 
-A port of the [**BBC Master Elite**](https://github.com/markmoxon/elite-source-code-bbc-master) for the Commander X16. The original 1986 Acornsoft game logic - the flight model, the AI, the trading, the missions, the whole galaxy - all runs as is (with a minor bug fix on `MVEIT` and `MV40`), with enhancements for the Commander X16.
+A port of the [**BBC Master Elite**](https://github.com/markmoxon/elite-source-code-bbc-master) for the Commander X16. The original 1986 Acornsoft game logic - the flight model, the AI, the trading, the missions, the whole galaxy - all runs as is (with some minor bug fixes; see [Articles](docs/articles/README.md) for more information), with enhancements for the Commander X16.
 
 <p align="center">
   <img src="docs/images/intro.png" width="60%" alt="The title screen">

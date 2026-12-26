@@ -21,15 +21,14 @@ The VERA graphics adapter has a further 128 KB of video RAM (VRAM). All the grap
 | `$0200-$03FF` | 512 | KERNAL variables, vectors and buffers |
 | `$0400-$07FF` | 1,024 | File buffer and lookup tables (see [the low block](#the-low-block)) |
 | `$0801-$080C` | 12 | BASIC program, `10 SYS 2061` |
-| `$080D-$34E1` | 11,477 | The port's code |
-| `$34E2-$35E1` | 256 | `XX3` workspace |
-| `$35E2-$3F1D` | 2,364 | `K%` workspace |
-| `$3F1E-$4387` | 1,130 | `WP` workspace |
-| `$4388-$84CC` | 16,709 | The original game code |
-| `$84CD-$85E0` | 276 | More of the port's code: the mirrored turning routines and the stubs for the BBC's operating system calls |
-| `$85E1-$905B` | 2,683 | The port's tables, and the drawing routines that are linked among them, such as the clipper |
-| `$905C-$928F` | 564 | The port's variables |
-| `$9290-$95FF` | 880 | Free |
+| `$080D-$3480` | 11,380 | The port's code, starting with the boot code, whose memory is reused once the game starts (see below) |
+| `$3481-$3DBC` | 2,364 | `K%` workspace |
+| `$3DBD-$4226` | 1,130 | `WP` workspace |
+| `$4227-$81FE` | 16,344 | The original game code |
+| `$81FF-$8312` | 276 | More of the port's code: the mirrored turning routines and the stubs for the BBC's operating system calls |
+| `$8313-$8D8D` | 2,683 | The port's tables, and the drawing routines that are linked among them, such as the clipper |
+| `$8D8E-$8F8C` | 511 | The port's variables |
+| `$8F8D-$95FF` | 1,651 | Free |
 | `$9600-$98FF` | 768 | Quarter square table, low bytes (`qsq_lo`) |
 | `$9900-$9BFF` | 768 | Quarter square table, high bytes (`qsq_hi`) |
 | `$9C00-$9EFF` | 768 | Log tables (`log`, `logL`, `alogh`) |
@@ -41,7 +40,9 @@ The program file is loaded at `$0801` and runs up to `$9EFF`. The log and quarte
 
 The file begins with a one-line BASIC program, `10 SYS 2061`, so that the game can be started with `RUN`. This jumps to `$080D` (2061), the first instruction of the boot code.
 
-The port's code includes the interrupt handler and the code for drawing, the keyboard, text, sound, the dashboard and bank switching. The original game code is what remains after some routines were moved to banks 3 and 4. Of the original workspaces, `K%` holds the ship data blocks and line heaps, `WP` holds the game's variables, and `XX3` is the heap used for calculations.
+The port's code includes the interrupt handler and the code for drawing, the keyboard, text, sound, the dashboard and bank switching. The original game code is what remains after some routines were moved to banks 3, 4 and 25. Of the original workspaces, `K%` holds the ship data blocks and line heaps, `WP` holds the game's variables, and `XX3` is the heap used for calculations.
+
+The boot code, at `$080D-$0970`, is only needed until the game starts, so the `XX3` heap and the scratch variables of the line, clipping and sun routines share its memory, at `$0832-$0964`. This saves 307 bytes. The heap used to be part of the program file, where it was all zeroes, so the boot clears this memory to zero as its last step. The boot's first routine, `start`, calls the others in turn and then jumps to `BEGIN`, so it is still running at that point, and the shared memory begins after it. The heap is only used when drawing ships and explosions, and when one ship launches another, such as a missile. The scratch variables are only used by the game's drawing routines, as the splash screen has its own. None of this code runs during the boot. The interrupt handler, which is installed during the boot and keeps running into the game, does not use this memory either.
 
 ## The low block
 
@@ -69,16 +70,16 @@ The free bytes after `commbuf` protect the tables from a commander file that is 
 | 0 | `BANK_KERNAL` | | The KERNAL's workspace | During the keyboard scan |
 | 1 | `BANK_BLUEPRINTS` | 8,192 | The ship blueprints and their index, `XX21` | By default |
 | 2 | `TOKEN_BANK` | 7,936 | The text token tables, and the sine and arctan tables | While printing text |
-| 3 | `BANK_SCREENS` | 5,826 | The charts, system data and status screens, the title screen, galactic hyperspace, and the code that moves the Trumbles | While one of them is running |
+| 3 | `BANK_SCREENS` | 6,192 | The charts, system data and status screens, the title screen, galactic hyperspace, and the code that moves the Trumbles | While one of them is running |
 | 4 | `BANK_DOCKED` | 4,708 | The market, equipment, disk and About screens | While one of them is running |
-| 5 | `BOOT_BANK` | 7,121 | The splash screen, the setup code and the tables for the low block | At boot only |
+| 5 | `BOOT_BANK` | 7,132 | The splash screen, the setup code and the tables for the low block | At boot only |
 | 6 | `BANK_DISKIO` | 418 | The disk commands | During a disk operation |
 | 7-8 | `BANK_DASHBASE` | 8,960 | The dashboard background, 320 by 56 pixels | When it is copied to a buffer |
 | 9 | `BANK_COMMS` | 5,391 | The comms terminal | While it is open |
 | 10 | `BANK_ZSMKIT` | 5,380 | ZSMKit, the music library | While it is running |
 | 11-23 | `BANK_MUSIC` | 100,807 | The docking music | While it is playing |
 | 24 | `BANK_HYPER` | 5,892 | The hyperspace sequence and its sound | During a jump |
-| 25 | `BANK_HANGAR` | 2,142 | The docking sequence and the hangar | While docking or docked |
+| 25 | `BANK_HANGAR` | 2,262 | The docking sequence and the hangar | While docking or docked |
 | 26 | `BANK_LAUNCH` | 1,805 | The launch sequence | During a launch |
 | 27-29 | | | Free | |
 | 30-31 | `BANK_TITLE` | 15,942 | The title music | While it is playing |
@@ -98,7 +99,7 @@ The sizes do not include any variables that a bank holds after its code.
 
 Bank 1 is selected unless another bank is needed, so the original code can read the ship blueprints without any changes.
 
-Code that needs a different bank saves the current bank number on a small stack, `bank_stack`, selects its own bank, and restores the previous one when it has finished. Bank switches can be nested. For example, a screen in bank 3 can print text from bank 2 and then return to bank 3. The stack has eight entries, but no more than two are ever in use. This is because text tokens, which can refer to other tokens many levels deep, only switch banks at the first level.
+Code that needs a different bank saves the current bank number on a small stack, `bank_stack`, selects its own bank, and restores the previous one when it has finished. Bank switches can be nested. For example, a screen in bank 3 can print text from bank 2 and then return to bank 3. Text tokens, which can refer to other tokens many levels deep, only switch banks at the first level, so printing text uses only one entry. The stack has eight entries, and the BBC's hangar after docking uses four, as its code in the hangar bank calls the console's power-down in the launch bank, which calls the music's fade in the docked bank.
 
 Where an original routine has been moved to a bank, a short routine with the same name remains in low RAM. It switches to the correct bank and calls the moved code, so nothing that uses the routine has to change.
 

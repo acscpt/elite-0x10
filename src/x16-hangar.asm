@@ -72,6 +72,7 @@
 .import blu_push                   ; x16-bank: map the blueprints for LL9
 .import DORND                      ; the seed's RNG: the camera pick
 .import HALL                       ; the seed's bay: the nose view's settle
+                                   ;   (in this bank, with its table HATB)
 .import HAS1                       ; the seed: place + draw one deck ship (the
                                    ;   parked ships)
 .import GOIN                       ; the seed's docking entry (the pod hook)
@@ -87,6 +88,7 @@ XX21 = $A000                       ; the blueprint address table (the seed's
 .export hang_arrive_x16            ; DOENTRY's docking JSR LAUN site
 .export hang_bay_x16               ; DOENTRY's JSR HALL site
 .export hang_pod_x16               ; ESCAPE's JMP GOIN site
+.export hang_park_place            ; HALL's two JSR HAS1 sites
 
 ; ---------------------------------------------------------------------------
 ; LOW RAM: the stub
@@ -96,7 +98,7 @@ XX21 = $A000                       ; the blueprint address table (the seed's
 HANGER:
         jsr     hang_push          ; Y (HANGFLAG) survives: hang_push is A, X
         jsr     hanger_body
-        jmp     tok_pop            ; and on to HALL's caller (DOENTRY)
+        jmp     tok_pop            ; and on to HALL's caller (hang_bay_x16)
 
 ; hang_arrive_x16 - the arrival: DOENTRY's docking JSR LAUN, replaced. The
 ; BBC plays the launch tunnel a second time on docking (RES2 / LAUN / HALL /
@@ -126,19 +128,18 @@ hang_ship_draw:
 
 ; hang_bay_x16 - DOENTRY's JSR HALL, hooked. After a ship camera's touchdown
 ; the landed frame IS the bay scene and stands; the nose view has no ship to
-; land, so it takes the BBC bay (HALL, under the caller's bank rules). The
-; camera lives in the bank: read it under the bracket.
+; land, so it takes the BBC bay. The camera and HALL both live in this bank,
+; so one bracket covers them: HALL draws the bay with the hangar bank
+; mapped, and its two calls to HAS1 go through hang_park_place, which maps
+; the blueprints around each parked ship.
 hang_bay_x16:
         jsr     hang_push
         jsr     bay_pick           ; A = the camera
-        pha
-        jsr     tok_pop
-        pla
         cmp     #CAM_NOSE
         bne     @stands
-        jmp     HALL
+        jsr     HALL               ; the BBC bay, which ends in HANGER
 @stands:
-        rts
+        jmp     tok_pop
 
 ; hang_pod_x16 - ESCAPE's JMP GOIN, hooked: the escape pod docks through the
 ; same entry as a station collision, so the arrival cannot tell them apart.
@@ -150,11 +151,12 @@ hang_pod_x16:
         jsr     tok_pop
         jmp     GOIN
 
-; hang_park_place - HAS1 under the blueprint bank (the parked ships): HAS1
-; reads the type's blueprint address from XX21 (the bank's own $A000
-; addresses) and ends in LL9, so like hang_ship_draw it has to run from low
-; RAM with the blueprints mapped. In: XX15 = (z_lo, x, type), HAS1's triple.
-; Out: INWK = the placed ship (its deck height, a random heading), drawn.
+; hang_park_place - HAS1 under the blueprint bank (the parked ships, for the
+; taxi-in and for HALL): HAS1 reads the type's blueprint address from XX21
+; (the bank's own $A000 addresses) and ends in LL9, so like hang_ship_draw it
+; has to run from low RAM with the blueprints mapped. In: XX15 = (z_lo, x,
+; type), HAS1's triple. Out: INWK = the placed ship (its deck height, a
+; random heading), drawn.
 hang_park_place:
         jsr     blu_push
         jsr     HAS1

@@ -41,6 +41,7 @@
 .export sve_rule_x16               ; SVE's menu divert (BANK_DOCKED, with SVE)
 .export banner_black_body
 .export tw_tick_body, tw_erase_body
+.export title_nwshp, title_mveit, title_seam  ; TITLE's calls (in this bank)
 
 .import pal_window15               ; x16-draw - the shared window-15 tail
 .import dashbase_palette
@@ -48,11 +49,15 @@
 .import draw_buf, dmin, dmax
 .import lcd_on, banner_done
 .import scanner_anim               ; x16-draw - keep the scanner sweeping
-.import snd_tty_chirp               ; x16-sound - the pace-boundary chirp
+.import snd_tty_on, snd_tty_vol0   ; x16-sound - the teletype voice's flag
+                                   ;   and its volume off
 .import cell_addr                  ; x16-text - tilemap cell addressing
 .import tcx, tcy, tw_cx, tw_cy, tw_have, tw_div
 .import rowtab_lo, rowtab_hi       ; x16-draw - row VRAM bases (+VIEW_X_BYTE)
 .import lcd_force                  ; x16-draw - the briefing's opt-in latch
+.import bank_call                  ; x16-bank - the shared bracket
+.import NWSHP, MVEIT               ; the seed - add a ship, move a ship
+.import ll9_title_seam             ; x16-draw - the title's frame seam and LL9
 .importzp Y1
 .importzp XC
 .importzp DL
@@ -530,3 +535,89 @@ tw_erase_body:
         sta     tcx
         ply
 @terts: rts
+
+; ---------------------------------------------------------------------------
+; snd_tty_chirp - THE TELETYPE: a quiet 25% pulse at F_TTY + rnd*4 on PSG
+;   voice 2, alternating with a silent gap every frame - the ~30 Hz electronic
+;   warble. Called from tw_tick_body's pace boundary, so it runs once per
+;   frame while text flows, and only on the LCD screens (tw_tick's lcd_on gate
+;   is upstream). The voice, its flag and its volume off are x16-sound's,
+;   where the main loop's mute uses them too. Touches only VERA.
+; ---------------------------------------------------------------------------
+F_TTY      = 5376                  ; chirp base ~2 kHz
+W_PULSE25  = %00011111
+TTY_VOL    = %11001100             ; quiet - texture, not melody
+
+snd_tty_chirp:
+        lda     snd_sph            ; frame parity: chirp, gap, chirp, gap...
+        inc     a
+        sta     snd_sph
+        and     #1
+        beq     @gap
+        stz     VERA_CTRL
+        lda     #<VRAM_PSG_TTY
+        sta     VERA_ADDR_L
+        lda     #>VRAM_PSG_TTY
+        sta     VERA_ADDR_M
+        lda     #(^VRAM_PSG_TTY | ADDRH_INC1)
+        sta     VERA_ADDR_H
+        jsr     snd_tty_rnd        ; pitch = F_TTY + (rnd & $3F) * 4
+        and     #$3F
+        asl     a
+        asl     a
+        clc
+        adc     #<F_TTY
+        sta     VERA_DATA0
+        lda     #>F_TTY
+        adc     #0
+        sta     VERA_DATA0
+        lda     #TTY_VOL
+        sta     VERA_DATA0
+        lda     #W_PULSE25
+        sta     VERA_DATA0
+        lda     #1
+        sta     snd_tty_on
+        rts
+@gap:                              ; the gap half: volume to zero, otherwise
+        lda     snd_tty_on         ;   leave the registers alone
+        beq     @grts
+        jsr     snd_tty_vol0
+@grts:  rts
+
+snd_tty_rnd:
+        lda     snd_seed           ; 8-bit LFSR, taps $1D; never sits at zero
+        beq     @rs
+        asl     a
+        bcc     :+
+        eor     #$1D
+:       sta     snd_seed
+        rts
+@rs:    lda     #$A5
+        sta     snd_seed
+        rts
+
+snd_sph:   .res 1                  ; frame parity (chirp/gap)
+snd_seed:  .res 1                  ; the pitch LFSR (reseeds on 0)
+
+; ---------------------------------------------------------------------------
+; title_nwshp, title_mveit, title_seam - TITLE's three calls that read the
+;   ship blueprints. TITLE runs in this bank, but the blueprints are in
+;   BANK_BLUEPRINTS at $A000, the same window, so each call goes through the
+;   shared bracket with the blueprints bank mapped. The bracket returns to
+;   TITLE, in this bank, with A, X, Y and the C flag as the routine leaves
+;   them.
+; ---------------------------------------------------------------------------
+title_nwshp:
+        jsr     bank_call          ; NWSHP: add the title's ship to the bubble
+        .word   NWSHP
+        .byte   BANK_BLUEPRINTS
+
+title_mveit:
+        jsr     bank_call          ; MVEIT: move and rotate the ship
+        .word   MVEIT
+        .byte   BANK_BLUEPRINTS
+
+title_seam:
+        jsr     bank_call          ; the frame seam: present the last frame,
+        .word   ll9_title_seam     ;   then draw the ship with LL9
+        .byte   BANK_BLUEPRINTS

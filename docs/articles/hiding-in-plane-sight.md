@@ -27,22 +27,22 @@ Elite doesn't move our ship when we roll and pitch. It turns the rest of the uni
 4. x = x + alpha * y
 ```
 
-Here x, y and z are the object's position relative to our ship, alpha is our roll and beta is our pitch. `K2` holds the new y while the sums are under way.
+Here *x*, *y* and *z* are the object's position relative to our ship, *alpha* is our roll and *beta* is our pitch. `K2` holds the new *y* while the sums are under way.
 
-Mark Moxon's deep dive, [Rotating the universe](https://elite.bbcelite.com/deep_dives/rotating_the_universe.html), says of these sums that "the pitch and roll calculations are done in a mixed-up order". The roll comes first, in sum 1, then the pitch, in sums 2 and 3, and then the roll again in sum 4. Each sum takes the result of the one before it, so sum 2 works out z from a y that has already been rolled, and sum 4 works out x from a y that has already been pitched.
+Mark Moxon's deep dive, [Rotating the universe](https://elite.bbcelite.com/deep_dives/rotating_the_universe.html), says of these sums that "the pitch and roll calculations are done in a mixed-up order". The roll comes first, in sum 1, then the pitch, in sums 2 and 3, and then the roll again in sum 4. Each sum takes the result of the one before it, so sum 2 works out *z* from a *y* that has already been rolled, and sum 4 works out *x* from a *y* that has already been pitched.
 
 That mixed-up order is where the bug hides.
 
 ## Counted twice, compounded every iteration
 
-Follow y through the four sums. It changes twice, once for the roll in sum 1 and once for the pitch in sum 3, and each time the next sum picks it up. So sum 2 works out z from a y that carries the roll, and sum 4 works out x from a y that carries the pitch. Each of them picks up a term with both alpha and beta in it:
+Follow *y* through the four sums. It changes twice, once for the roll in sum 1 and once for the pitch in sum 3, and each time the next sum picks it up. So sum 2 works out *z* from a *y* that carries the roll, and sum 4 works out *x* from a *y* that carries the pitch. Each of them picks up a term with both *alpha* and *beta* in it:
 
 ```text
 2. z gets  - alpha * beta * x    (from the roll in y)
 4. x gets  - alpha * beta * z    (from the pitch in y)
 ```
 
-A real turn needs that alpha times beta only once: all of it in z if we roll and then pitch, all of it in x if we pitch and then roll, or half in each if we do both at once. Elite puts the whole of it in both, so it is counted twice.
+A real turn needs that *alpha* times *beta* only once: all of it in *z* if we roll and then pitch, all of it in *x* if we pitch and then roll, or half in each if we do both at once. Elite puts the whole of it in both, so it is counted twice.
 
 The extra copy doesn't turn anything. It stretches space along the line we are turning about, the axis of the turn, and squeezes it across that line by half as much, so the volume stays the same. Anything near the axis is pushed away, and anything off to one side of it is pulled in. It happens on every iteration, the same whichever way we roll and pitch, so it compounds like interest.
 
@@ -77,7 +77,7 @@ The fix is to do the same four sums in the opposite order on every other iterati
 1. y = y - alpha * x
 ```
 
-In this order x is worked out first, before y has been pitched, and z is worked out before y has been rolled, so the alpha times beta term doesn't appear at all. The original counts it twice and the mirror not at all, so over two iterations it is counted once an iteration, as a real turn needs.
+In this order *x* is worked out first, before *y* has been pitched, and *z* is worked out before *y* has been rolled, so the *alpha* times *beta* term doesn't appear at all. The original counts it twice and the mirror not at all, so over two iterations it is counted once an iteration, as a real turn needs.
 
 The mirror errs the other way, pulling in along the axis and pushing out across it by the same amounts, and two iterations together no longer drift.
 

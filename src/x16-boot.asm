@@ -51,7 +51,12 @@ MOUSE_CONFIG = $FF68               ; KERNAL mouse_config, which disables the
                                    ; The linker's addresses of the package's
                                    ; VRAM copier, which is assembled into the
                                    ; boot bank and run in main memory
-.import irq_install                ; x16-irq: install our interrupt handler
+.import __BOOTBSS_RUN__, __BOOTBSS_SIZE__
+                                   ; The linker's address and size of the boot
+                                   ; workspace, which lies over the boot code
+                                   ; after start and holds the XX3 heap and the
+                                   ; drawing code's scratch variables
+.import irq_install               ; x16-irq: install our interrupt handler
 .import irq_single_source          ; x16-irq: disable the VIAs' interrupts, so
                                    ; VERA is the only source
 .import text_init                  ; x16-text: set up the text layer
@@ -134,6 +139,12 @@ end_of_basic:
 ; up the last saved commander and falls into TT170, which resets the stack, so
 ; the boot never returns.
 ;
+; The rest of the boot code in main memory, from vera_init to the end of this
+; module, has finished by the time boot_bank_run returns. The linker places the
+; boot workspace, BOOTBSS, over it, and boot_bank_run zeroes the workspace as
+; its last step. start itself is still running then, so the workspace begins
+; after it (see the checks at the end of this module).
+;
 ; ******************************************************************************
 
 .segment "CODE"
@@ -175,6 +186,8 @@ start:
 
         jmp     BEGIN              ; Jump to BEGIN to start the game
 
+start_end:
+
 ; ******************************************************************************
 ;
 ;       Name: boot_bank_run
@@ -200,6 +213,18 @@ start:
 ;
 ; Main memory is not zeroed at boot, so several of these routines zero variables
 ; that would otherwise start with whatever was in memory.
+;
+; The last step zeroes the boot workspace, BOOTBSS, which lies over the boot
+; code in main memory that has finished by then (see start). It holds the XX3
+; heap, which was zero when it was part of the program file, so the game starts
+; with it as it did. It also holds the scratch variables of the line, clipping
+; and sun routines, which are set before they are used. Nothing that runs
+; before this uses the workspace, and nor does the interrupt handler, which is
+; already running.
+;
+; The workspace is more than 256 bytes, so the loop zeroes its first 256 bytes
+; and its last 256 bytes in the same pass. Between them they cover any size
+; from 256 to 512 bytes, and the bytes in the middle are zeroed twice.
 ;
 ; ******************************************************************************
 
@@ -258,6 +283,21 @@ boot_bank_run:
                                    ; its buffers, so a key that is still down
                                    ; from launching the game isn't read as the
                                    ; first key in the game
+
+        ldx     #0                 ; Set X = 0 to count through 256 bytes
+
+@zero:
+
+        stz     __BOOTBSS_RUN__,x  ; Zero the X-th byte of the boot workspace
+
+        stz     BOOTBSS_END-256,x  ; Zero the X-th byte of the last 256 bytes of
+                                   ; the boot workspace
+
+        inx                        ; Increment the byte counter
+
+        bne     @zero              ; Loop back until X wraps round to 0, when we
+                                   ; have zeroed both stretches of 256 bytes,
+                                   ; and with them the whole workspace
 
         rts                        ; Return from the subroutine
 
@@ -671,3 +711,29 @@ bootname:
         .byte   "BOOTBANK.BIN"
 
 bootname_end:
+
+; ******************************************************************************
+;
+;       Name: Boot workspace checks
+;       Type: Variable
+;   Category: Loader
+;    Summary: Check at link time that the boot workspace fits over the boot code
+;
+; ------------------------------------------------------------------------------
+;
+; The linker config places the boot workspace, BOOTBSS, at a fixed address over
+; the boot code in main memory (cfg/cx16-game.cfg). These checks stop the build
+; if a change to the boot code would leave the workspace over start, which is
+; still running when the workspace is zeroed, or past the end of the boot code,
+; over code the game uses. The zeroing loop in boot_bank_run zeroes the first
+; and last 256 bytes of the workspace, so it must be from 256 to 512 bytes.
+;
+; ******************************************************************************
+
+BOOTBSS_END = __BOOTBSS_RUN__ + __BOOTBSS_SIZE__
+                                   ; The address after the boot workspace
+
+.assert __BOOTBSS_RUN__ >= start_end, error, "BOOTBSS overlaps start"
+.assert BOOTBSS_END <= bootname_end, error, "BOOTBSS runs past the boot code"
+.assert __BOOTBSS_SIZE__ >= 256, error, "BOOTBSS is under 256 bytes"
+.assert __BOOTBSS_SIZE__ <= 512, error, "BOOTBSS is over 512 bytes"

@@ -51,9 +51,9 @@
 .importzp QQ22                     ; +1 = the hyperspace countdown
 
 .export snd_init                   ; boot: silence PSG + zero engine state
-.export snd_tty_chirp              ; the teletype chirp (tw_tick's pace
-                                   ;   boundary, once per frame)
 .export snd_tty_mute               ; the print-over seam (a loop tick)
+.export snd_tty_on, snd_tty_vol0   ; the teletype voice's flag and its volume
+                                   ;   off (x16-screens' snd_tty_chirp)
 .export SOINT                      ; dead reference from the parked IRQ1 block
                                    ;   (j2vec's JSR assembles; never runs) - an
                                    ;   rts
@@ -97,12 +97,11 @@ so_rel:  .res 3                    ; release step (after cnt runs out)
 so_wave: .res 3                    ; PSG waveform byte
 so_gate: .res 3                    ; 1 = sustaining, 0 = releasing
 so_pan:  .res 3                    ; PSG L/R bits (PAN_L bit 6, PAN_R bit 7)
-snd_sph:   .res 1                  ; teletype chirp: frame parity (chirp/gap)
-snd_tty_on:.res 1                  ;   and 'voice 2 is sounding' - gates the
-                                   ;   mute so an idle loop tick costs no
-                                   ;   VERA traffic (BSS garbage self-heals:
-                                   ;   a stray nonzero buys one extra mute)
-snd_seed:  .res 1                  ; the chirp's pitch LFSR (reseeds on 0)
+snd_tty_on:.res 1                  ; teletype chirp: 'voice 2 is sounding' -
+                                   ;   gates the mute so an idle loop tick
+                                   ;   costs no VERA traffic (BSS garbage
+                                   ;   self-heals: a stray nonzero buys one
+                                   ;   extra mute)
 th_cool: .res 1                    ; YM thump cooldown (frames)
 fx_t:    .res 2                    ; fq * 10 (a tone) or * 40 (noise) scratch
 fx_t2:   .res 2
@@ -587,56 +586,12 @@ snd_fx_tick:
         rts
 
 ; ---------------------------------------------------------------------------
-; snd_tty_chirp - THE TELETYPE: a quiet 25% pulse at F_TTY + rnd*4 on PSG
-;   voice 2, alternating with a silent gap every frame - the ~30 Hz electronic
-;   warble. Called from tw_tick_body's pace boundary, so it runs once per
-;   frame while text flows, and only on the LCD screens (tw_tick's lcd_on gate
-;   is upstream). Voice 2 is the reserved teletype slot; the event engine owns
-;   3-5 and the music its own, so no clash. Touches only VERA - callable from
-;   the banked tw_tick_body (VERA is bank-neutral).
+; THE TELETYPE's voice: PSG voice 2 (VRAM_PSG_TTY), the reserved teletype slot
+;   (the event engine owns 3-5 and the music its own, so no clash). The chirp,
+;   snd_tty_chirp, is in the screens bank beside its one caller,
+;   tw_tick_body. The mute stays here, as the main loop calls it on every
+;   pass, whichever bank is mapped.
 ; ---------------------------------------------------------------------------
-F_TTY      = 5376                  ; chirp base ~2 kHz
-W_PULSE25  = %00011111
-TTY_VOL    = %11001100             ; quiet - texture, not melody
-PSG_V2     = $F9C8                 ; PSG voice 2 at VRAM $1F9C8 (the teletype's
-PSG_TTY_AH = $11                   ;   own): low 16 bits here, bit 16 + stride 1
-
-snd_tty_chirp:
-        lda     snd_sph            ; frame parity: chirp, gap, chirp, gap...
-        inc     a
-        sta     snd_sph
-        and     #1
-        beq     @gap
-        stz     VERA_CTRL
-        lda     #<PSG_V2
-        sta     VERA_ADDR_L
-        lda     #>PSG_V2
-        sta     VERA_ADDR_M
-        lda     #PSG_TTY_AH
-        sta     VERA_ADDR_H
-        jsr     snd_tty_rnd        ; pitch = F_TTY + (rnd & $3F) * 4
-        and     #$3F
-        asl     a
-        asl     a
-        clc
-        adc     #<F_TTY
-        sta     VERA_DATA0
-        lda     #>F_TTY
-        adc     #0
-        sta     VERA_DATA0
-        lda     #TTY_VOL
-        sta     VERA_DATA0
-        lda     #W_PULSE25
-        sta     VERA_DATA0
-        lda     #1
-        sta     snd_tty_on
-        rts
-@gap:                              ; the gap half: volume to zero, otherwise
-        lda     snd_tty_on         ;   leave the registers alone
-        beq     @grts
-        jsr     snd_tty_vol0
-@grts:  rts
-
 snd_tty_mute:
         lda     snd_tty_on         ; gate: idle loop ticks stay VERA-free
         beq     @mrts
@@ -645,26 +600,14 @@ snd_tty_mute:
 @mrts:  rts
 
 snd_tty_vol0:
-        stz     VERA_CTRL          ; the volume byte only (PSG_V2 + 2)
-        lda     #<(PSG_V2+2)
+        stz     VERA_CTRL          ; the volume byte only (VRAM_PSG_TTY + 2)
+        lda     #<(VRAM_PSG_TTY+2)
         sta     VERA_ADDR_L
-        lda     #>PSG_V2
+        lda     #>(VRAM_PSG_TTY+2)
         sta     VERA_ADDR_M
-        lda     #PSG_TTY_AH
+        lda     #(^(VRAM_PSG_TTY+2) | ADDRH_INC1)
         sta     VERA_ADDR_H
         stz     VERA_DATA0
-        rts
-
-snd_tty_rnd:
-        lda     snd_seed           ; 8-bit LFSR, taps $1D; never sits at zero
-        beq     @rs
-        asl     a
-        bcc     :+
-        eor     #$1D
-:       sta     snd_seed
-        rts
-@rs:    lda     #$A5
-        sta     snd_seed
         rts
 
 ; ===========================================================================

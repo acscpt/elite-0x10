@@ -297,5 +297,6 @@ VRAM_SCANNER    = $19700   ; scanner sprite atlas: static dish left-half (64x64)
 ; Fixed VERA regions (hardware / KERNAL conventions):
 VRAM_CHARSET    = $1F000   ; ISO charset (KERNAL screen_set_charset $FF62)
 VRAM_PSG        = $1F9C0   ; PSG registers
+VRAM_PSG_TTY    = VRAM_PSG + 8 ; PSG voice 2, the teletype's own
 VRAM_PALETTE    = $1FA00   ; palette RAM (256 x 16-bit)
 VRAM_SPRITES    = $1FC00   ; sprite attributes

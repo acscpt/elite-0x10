@@ -305,6 +305,55 @@ lcol_lo:  .res 1                   ; loinq_x16: decoded palette index (low nib)
 lcol_b:   .res 1                   ; decoded solid byte (colour in both nibbles)
                                    ;   - the two are a pair, lcol_b always the
                                    ;   byte for the slot in lcol_lo
+fovz_lo:  .res 1                   ; LL10's widened frustum: 5z/4
+fovz_hi:  .res 1
+nar_force:  .res 1                 ; one-shot: the next screen keeps the
+                                   ;   256-window look (the disc flow
+                                   ;   raises it; the classifier consumes)
+view_xbyte: .res 1                 ; the view's X bias in BYTE columns:
+                                   ;   VIEW_X_BYTE for the 256-wide screens
+                                   ;   (0 for the space view once it widens);
+                                   ;   ttx66_x16 sets it. Added after the
+                                   ;   pixel-to-byte shift: the 32-px bias is
+                                   ;   even, so a pixel's nibble parity is
+                                   ;   its own bit 0
+dmin:     .res 2                   ; per-buffer dirty band: lowest row drawn
+dmax:     .res 2                   ;   and highest (indexed by draw_buf; the
+                                   ;   clear erases only this band and resets
+                                   ;   the pair to empty = $FF / $00)
+col_override: .res 1               ; consume-once palette index: when nonzero,
+                                   ;   loinq_x16 uses it instead of the COL
+                                   ;   decode and zeroes it (the spectral
+                                   ;   star path sets it per call)
+col_force: .res 1                  ; PERSISTENT palette-index override (a
+                                   ;   whole shape in one colour: the chart
+                                   ;   range circles) - set/cleared by
+                                   ;   circle2_shim, checked before all else
+px_y:     .res 1                   ; pixel_x16: y coordinate
+px_col:   .res 1                   ; pixel_x16: resolved palette index
+px_t:     .res 1                   ; pixel_x16: nibble scratch
+t15_ind:  .res 1                   ; tt15_x16: the chart y indent (GCYT / 0)
+rem_last: .res 1                   ; rem_sun: the game clock's count of
+                                   ;   vertical blanks into the second when
+                                   ;   the neutron star was last drawn, so
+                                   ;   its beat sounds once (power-on noise
+                                   ;   costs at most one tock on a beat)
+.if DEBUG
+fc_vbl:   .res 1                   ; frame cost - whole vblank laps
+fc_sl:    .res 1                   ; frame cost - scanline 7:0 at capture
+fc_sl8:   .res 1                   ; frame cost - scanline bit 8 (as $40/0)
+fc_lin:   .res 2                   ; frame cost - total raster lines
+fc_rem:   .res 2                   ; frame cost - division remainder
+.endif
+gov_rem:  .res 1                   ; governor - fraction accumulator
+gov_due:  .res 1                   ; governor - this frame's due vblanks
+
+; The scratch variables of the line, clipping and sun routines live in the
+; boot workspace, over the boot code in main memory, which has finished by the
+; time the game starts (see boot_bank_run in x16-boot). Each one is set before
+; it is used, and nothing in the boot or the interrupt handler touches them.
+
+.segment "BOOTBSS"
 ladx:     .res 1                   ; |X2 - X1|
 lady:     .res 1                   ; |Y2 - Y1|
 lmaj:     .res 1                   ; major-axis length (max of the two)
@@ -332,43 +381,15 @@ clip_dl:  .res 1                   ; |delta| of the known axis, 16-bit
 clip_dh:  .res 1
 clip_rl:  .res 1                   ; the move on the other axis, 16-bit
 clip_rh:  .res 1
-fovz_lo:  .res 1                   ; LL10's widened frustum: 5z/4
-fovz_hi:  .res 1
 sr_fh1:   .res 1                   ; sun_row: the fringed span's ninth bits
 sr_fh2:   .res 1
 sr_ch1:   .res 1                   ; sun_row: the core span's ninth bits
 sr_ch2:   .res 1
 ed_t:     .res 1                   ; edges_x16: the half-width
 shp_t:    .res 1                   ; shppt_cull_x16: the parked y_hi
-nar_force:  .res 1                 ; one-shot: the next screen keeps the
-                                   ;   256-window look (the disc flow
-                                   ;   raises it; the classifier consumes)
-view_xbyte: .res 1                 ; the view's X bias in BYTE columns:
-                                   ;   VIEW_X_BYTE for the 256-wide screens
-                                   ;   (0 for the space view once it widens);
-                                   ;   ttx66_x16 sets it. Added after the
-                                   ;   pixel-to-byte shift: the 32-px bias is
-                                   ;   even, so a pixel's nibble parity is
-                                   ;   its own bit 0
 lp0:      .res 1                   ; slope scratch: product / frac9 low
 lp1:      .res 1                   ; slope scratch: product / frac9 bit 8
 lp2:      .res 1                   ; slope scratch: product byte 2
-dmin:     .res 2                   ; per-buffer dirty band: lowest row drawn
-dmax:     .res 2                   ;   and highest (indexed by draw_buf; the
-                                   ;   clear erases only this band and resets
-                                   ;   the pair to empty = $FF / $00)
-col_override: .res 1               ; consume-once palette index: when nonzero,
-                                   ;   loinq_x16 uses it instead of the COL
-                                   ;   decode and zeroes it (the spectral
-                                   ;   star path sets it per call)
-col_force: .res 1                  ; PERSISTENT palette-index override (a
-                                   ;   whole shape in one colour: the chart
-                                   ;   range circles) - set/cleared by
-                                   ;   circle2_shim, checked before all else
-px_y:     .res 1                   ; pixel_x16: y coordinate
-px_col:   .res 1                   ; pixel_x16: resolved palette index
-px_t:     .res 1                   ; pixel_x16: nibble scratch
-t15_ind:  .res 1                   ; tt15_x16: the chart y indent (GCYT / 0)
 sr_y:     .res 1                   ; sun row - the current row
 sr_g1:    .res 1                   ; sun span - the first byte, within the row,
                                    ;   of the group that holds the left end
@@ -379,20 +400,6 @@ sr_cx2:   .res 1                   ; sun row - core span right
 sl_w:     .res 1                   ; sun loop - current half-width W
 sl_d:     .res 2                   ; sun loop - D = K^2 - V^2 - W^2
 sl_t:     .res 2                   ; sun loop - 16-bit delta scratch
-rem_last: .res 1                   ; rem_sun: the game clock's count of
-                                   ;   vertical blanks into the second when
-                                   ;   the neutron star was last drawn, so
-                                   ;   its beat sounds once (power-on noise
-                                   ;   costs at most one tock on a beat)
-.if DEBUG
-fc_vbl:   .res 1                   ; frame cost - whole vblank laps
-fc_sl:    .res 1                   ; frame cost - scanline 7:0 at capture
-fc_sl8:   .res 1                   ; frame cost - scanline bit 8 (as $40/0)
-fc_lin:   .res 2                   ; frame cost - total raster lines
-fc_rem:   .res 2                   ; frame cost - division remainder
-.endif
-gov_rem:  .res 1                   ; governor - fraction accumulator
-gov_due:  .res 1                   ; governor - this frame's due vblanks
 
 .segment "CODE"
 
